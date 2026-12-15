@@ -1,0 +1,83 @@
+name: Monitor official concerts
+
+on:
+  schedule:
+    # Every day at noon Pacific time; GitHub follows daylight saving itself.
+    - cron: "0 12 * * *"
+      timezone: "America/Los_Angeles"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What to do
+        type: choice
+        default: run
+        options:
+          - run
+          - dry-run
+          - test-email
+
+# Never two runs at once: the second waits for the first.
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write # to commit the event database
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Always work on the newest database, also when a run was queued.
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install
+        run: pip install --require-hashes -r requirements.txt
+
+      - name: Run
+        env:
+          PYTHONPATH: src
+          MODE: ${{ inputs.mode || 'run' }}
+          EMAIL_HOST: ${{ secrets.EMAIL_HOST }}
+          EMAIL_PORT: ${{ secrets.EMAIL_PORT }}
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: |
+          case "$MODE" in
+            run)        python -m genshin_watcher run ;;
+            dry-run)    python -m genshin_watcher run --dry-run ;;
+            test-email) python -m genshin_watcher test-email ;;
+          esac
+
+      # Also after a failure: emails already sent must be remembered.
+      - name: Save the event database
+        if: ${{ !cancelled() && (inputs.mode || 'run') == 'run' }}
+        run: |
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No changes to save"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "Update event database"
+          for attempt in 1 2 3 4 5; do
+            git push --quiet && exit 0
+            echo "Push failed (attempt $attempt), rebasing"
+            sleep $((attempt * 3))
+            git pull --quiet --rebase
+          done
+          echo "::error::The event database could not be saved; the next run may repeat an email"
+          exit 1

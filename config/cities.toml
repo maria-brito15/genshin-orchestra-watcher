@@ -1,0 +1,999 @@
+# Cities the text extractor recognises, with country and timezone.
+# A concert in a city that is not listed is still found when the page has
+# structured (schema.org) data or a recognisable venue line; add a row to make
+# text extraction work there as well. Aliases are matched as written.
+
+[[cities]]
+name = "Tokyo"
+country = "Japan"
+code = "JP"
+timezone = "Asia/Tokyo"
+aliases = ["東京", "도쿄", "东京"]
+
+[[cities]]
+name = "Yokohama"
+country = "Japan"
+code = "JP"
+timezone = "Asia/Tokyo"
+aliases = ["横浜", "요코하마", "横滨", "橫濱"]
+
+[[cities]]
+name = "Osaka"
+country = "Japan"
+code = "JP"
+timezone = "Asia/Tokyo"
+aliases = ["大阪", "오사카"]
+
+[[cities]]
+name = "Nagoya"
+country = "Japan"
+code = "JP"
+timezone = "Asia/Tokyo"
+aliases = ["名古屋", "나고야"]
+
+[[cities]]
+name = "Fukuoka"
+country = "Japan"
+code = "JP"
+timezone = "Asia/Tokyo"
+aliases = ["福岡", "후쿠오카", "福冈"]
+
+[[cities]]
+name = "Sapporo"
+country = "Japan"
+code = "JP"
+timezone = "Asia/Tokyo"
+aliases = ["札幌", "삿포로"]
+
+[[cities]]
+name = "Kyoto"
+country = "Japan"
+code = "JP"
+timezone = "Asia/Tokyo"
+aliases = ["京都", "교토"]
+
+[[cities]]
+name = "Kobe"
+country = "Japan"
+code = "JP"
+timezone = "Asia/Tokyo"
+aliases = ["神戸", "고베", "神户"]
+
+[[cities]]
+name = "Sendai"
+country = "Japan"
+code = "JP"
+timezone = "Asia/Tokyo"
+aliases = ["仙台"]
+
+[[cities]]
+name = "Hiroshima"
+country = "Japan"
+code = "JP"
+timezone = "Asia/Tokyo"
+aliases = ["広島", "广岛"]
+
+[[cities]]
+name = "Seoul"
+country = "South Korea"
+code = "KR"
+timezone = "Asia/Seoul"
+aliases = ["서울", "ソウル", "首尔", "首爾", "Séoul", "Seúl"]
+
+[[cities]]
+name = "Busan"
+country = "South Korea"
+code = "KR"
+timezone = "Asia/Seoul"
+aliases = ["부산", "釜山"]
+
+[[cities]]
+name = "Daegu"
+country = "South Korea"
+code = "KR"
+timezone = "Asia/Seoul"
+aliases = ["대구", "大邱"]
+
+[[cities]]
+name = "Incheon"
+country = "South Korea"
+code = "KR"
+timezone = "Asia/Seoul"
+aliases = ["인천", "仁川"]
+
+[[cities]]
+name = "Goyang"
+country = "South Korea"
+code = "KR"
+timezone = "Asia/Seoul"
+aliases = ["고양"]
+
+[[cities]]
+name = "Shanghai"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["上海", "상하이"]
+
+[[cities]]
+name = "Beijing"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["北京", "베이징"]
+
+[[cities]]
+name = "Guangzhou"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["广州", "廣州"]
+
+[[cities]]
+name = "Shenzhen"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["深圳"]
+
+[[cities]]
+name = "Chengdu"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["成都"]
+
+[[cities]]
+name = "Hangzhou"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["杭州"]
+
+[[cities]]
+name = "Nanjing"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["南京"]
+
+[[cities]]
+name = "Wuhan"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["武汉", "武漢"]
+
+[[cities]]
+name = "Chongqing"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["重庆", "重慶"]
+
+[[cities]]
+name = "Xi'an"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["西安", "Xi’an"]
+
+[[cities]]
+name = "Suzhou"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["苏州", "蘇州"]
+
+[[cities]]
+name = "Tianjin"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["天津"]
+
+[[cities]]
+name = "Changsha"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["长沙", "長沙"]
+
+[[cities]]
+name = "Xiamen"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["厦门", "廈門"]
+
+[[cities]]
+name = "Qingdao"
+country = "China"
+code = "CN"
+timezone = "Asia/Shanghai"
+aliases = ["青岛", "青島"]
+
+[[cities]]
+name = "Hong Kong"
+country = "Hong Kong"
+code = "HK"
+timezone = "Asia/Hong_Kong"
+aliases = ["香港", "홍콩"]
+
+[[cities]]
+name = "Macau"
+country = "Macau"
+code = "MO"
+timezone = "Asia/Macau"
+aliases = ["澳门", "澳門", "Macao"]
+
+[[cities]]
+name = "Taipei"
+country = "Taiwan"
+code = "TW"
+timezone = "Asia/Taipei"
+aliases = ["台北", "臺北", "타이베이"]
+
+[[cities]]
+name = "Kaohsiung"
+country = "Taiwan"
+code = "TW"
+timezone = "Asia/Taipei"
+aliases = ["高雄"]
+
+[[cities]]
+name = "Taichung"
+country = "Taiwan"
+code = "TW"
+timezone = "Asia/Taipei"
+aliases = ["台中", "臺中"]
+
+[[cities]]
+name = "Singapore"
+country = "Singapore"
+code = "SG"
+timezone = "Asia/Singapore"
+aliases = ["シンガポール", "新加坡", "싱가포르", "Singapour", "Singapur", "Singapura"]
+
+[[cities]]
+name = "Kuala Lumpur"
+country = "Malaysia"
+code = "MY"
+timezone = "Asia/Kuala_Lumpur"
+aliases = ["クアラルンプール", "吉隆坡", "쿠알라룸푸르"]
+
+[[cities]]
+name = "Johor Bahru"
+country = "Malaysia"
+code = "MY"
+timezone = "Asia/Kuala_Lumpur"
+aliases = ["新山"]
+
+[[cities]]
+name = "Bangkok"
+country = "Thailand"
+code = "TH"
+timezone = "Asia/Bangkok"
+aliases = ["バンコク", "曼谷", "방콕"]
+
+[[cities]]
+name = "Jakarta"
+country = "Indonesia"
+code = "ID"
+timezone = "Asia/Jakarta"
+aliases = ["ジャカルタ", "雅加达", "雅加達", "자카르타"]
+
+[[cities]]
+name = "Manila"
+country = "Philippines"
+code = "PH"
+timezone = "Asia/Manila"
+aliases = ["マニラ", "马尼拉", "馬尼拉", "마닐라"]
+
+[[cities]]
+name = "Quezon City"
+country = "Philippines"
+code = "PH"
+timezone = "Asia/Manila"
+aliases = []
+
+[[cities]]
+name = "Ho Chi Minh City"
+country = "Vietnam"
+code = "VN"
+timezone = "Asia/Ho_Chi_Minh"
+aliases = ["胡志明市", "호치민"]
+
+[[cities]]
+name = "Hanoi"
+country = "Vietnam"
+code = "VN"
+timezone = "Asia/Ho_Chi_Minh"
+aliases = ["河内", "하노이"]
+
+[[cities]]
+name = "Mumbai"
+country = "India"
+code = "IN"
+timezone = "Asia/Kolkata"
+aliases = []
+
+[[cities]]
+name = "Dubai"
+country = "United Arab Emirates"
+code = "AE"
+timezone = "Asia/Dubai"
+aliases = ["ドバイ", "迪拜", "두바이"]
+
+[[cities]]
+name = "Abu Dhabi"
+country = "United Arab Emirates"
+code = "AE"
+timezone = "Asia/Dubai"
+aliases = []
+
+[[cities]]
+name = "Riyadh"
+country = "Saudi Arabia"
+code = "SA"
+timezone = "Asia/Riyadh"
+aliases = []
+
+[[cities]]
+name = "Istanbul"
+country = "Türkiye"
+code = "TR"
+timezone = "Europe/Istanbul"
+aliases = ["İstanbul"]
+
+[[cities]]
+name = "Sydney"
+country = "Australia"
+code = "AU"
+timezone = "Australia/Sydney"
+aliases = ["シドニー", "悉尼", "雪梨", "시드니"]
+
+[[cities]]
+name = "Melbourne"
+country = "Australia"
+code = "AU"
+timezone = "Australia/Melbourne"
+aliases = ["メルボルン", "墨尔本", "墨爾本", "멜버른"]
+
+[[cities]]
+name = "Brisbane"
+country = "Australia"
+code = "AU"
+timezone = "Australia/Brisbane"
+aliases = []
+
+[[cities]]
+name = "Perth"
+country = "Australia"
+code = "AU"
+timezone = "Australia/Perth"
+aliases = []
+
+[[cities]]
+name = "Auckland"
+country = "New Zealand"
+code = "NZ"
+timezone = "Pacific/Auckland"
+aliases = []
+
+[[cities]]
+name = "London"
+country = "United Kingdom"
+code = "GB"
+timezone = "Europe/London"
+aliases = ["ロンドン", "伦敦", "倫敦", "런던", "Londres"]
+
+[[cities]]
+name = "Manchester"
+country = "United Kingdom"
+code = "GB"
+timezone = "Europe/London"
+aliases = []
+
+[[cities]]
+name = "Birmingham"
+country = "United Kingdom"
+code = "GB"
+timezone = "Europe/London"
+aliases = []
+
+[[cities]]
+name = "Glasgow"
+country = "United Kingdom"
+code = "GB"
+timezone = "Europe/London"
+aliases = []
+
+[[cities]]
+name = "Edinburgh"
+country = "United Kingdom"
+code = "GB"
+timezone = "Europe/London"
+aliases = []
+
+[[cities]]
+name = "Dublin"
+country = "Ireland"
+code = "IE"
+timezone = "Europe/Dublin"
+aliases = []
+
+[[cities]]
+name = "Paris"
+country = "France"
+code = "FR"
+timezone = "Europe/Paris"
+aliases = ["パリ", "巴黎", "파리"]
+
+[[cities]]
+name = "Lyon"
+country = "France"
+code = "FR"
+timezone = "Europe/Paris"
+aliases = []
+
+[[cities]]
+name = "Lille"
+country = "France"
+code = "FR"
+timezone = "Europe/Paris"
+aliases = []
+
+[[cities]]
+name = "Berlin"
+country = "Germany"
+code = "DE"
+timezone = "Europe/Berlin"
+aliases = ["ベルリン", "柏林", "베를린", "Berlim", "Berlín"]
+
+[[cities]]
+name = "Düsseldorf"
+country = "Germany"
+code = "DE"
+timezone = "Europe/Berlin"
+aliases = ["Dusseldorf", "デュッセルドルフ", "杜塞尔多夫", "뒤셀도르프"]
+
+[[cities]]
+name = "Cologne"
+country = "Germany"
+code = "DE"
+timezone = "Europe/Berlin"
+aliases = ["Köln", "ケルン", "科隆"]
+
+[[cities]]
+name = "Hamburg"
+country = "Germany"
+code = "DE"
+timezone = "Europe/Berlin"
+aliases = ["汉堡", "漢堡"]
+
+[[cities]]
+name = "Munich"
+country = "Germany"
+code = "DE"
+timezone = "Europe/Berlin"
+aliases = ["München", "ミュンヘン", "慕尼黑"]
+
+[[cities]]
+name = "Frankfurt"
+country = "Germany"
+code = "DE"
+timezone = "Europe/Berlin"
+aliases = ["法兰克福"]
+
+[[cities]]
+name = "Stuttgart"
+country = "Germany"
+code = "DE"
+timezone = "Europe/Berlin"
+aliases = []
+
+[[cities]]
+name = "Leipzig"
+country = "Germany"
+code = "DE"
+timezone = "Europe/Berlin"
+aliases = []
+
+[[cities]]
+name = "Dortmund"
+country = "Germany"
+code = "DE"
+timezone = "Europe/Berlin"
+aliases = []
+
+[[cities]]
+name = "Oberhausen"
+country = "Germany"
+code = "DE"
+timezone = "Europe/Berlin"
+aliases = []
+
+[[cities]]
+name = "Vienna"
+country = "Austria"
+code = "AT"
+timezone = "Europe/Vienna"
+aliases = ["Wien", "ウィーン", "维也纳", "維也納", "Vienne", "Viena"]
+
+[[cities]]
+name = "Zurich"
+country = "Switzerland"
+code = "CH"
+timezone = "Europe/Zurich"
+aliases = ["Zürich", "苏黎世"]
+
+[[cities]]
+name = "Geneva"
+country = "Switzerland"
+code = "CH"
+timezone = "Europe/Zurich"
+aliases = ["Genève"]
+
+[[cities]]
+name = "Amsterdam"
+country = "Netherlands"
+code = "NL"
+timezone = "Europe/Amsterdam"
+aliases = ["阿姆斯特丹", "アムステルダム"]
+
+[[cities]]
+name = "Rotterdam"
+country = "Netherlands"
+code = "NL"
+timezone = "Europe/Amsterdam"
+aliases = []
+
+[[cities]]
+name = "Brussels"
+country = "Belgium"
+code = "BE"
+timezone = "Europe/Brussels"
+aliases = ["Bruxelles", "Brussel"]
+
+[[cities]]
+name = "Antwerp"
+country = "Belgium"
+code = "BE"
+timezone = "Europe/Brussels"
+aliases = ["Antwerpen"]
+
+[[cities]]
+name = "Ghent"
+country = "Belgium"
+code = "BE"
+timezone = "Europe/Brussels"
+aliases = []
+
+[[cities]]
+name = "Luxembourg"
+country = "Luxembourg"
+code = "LU"
+timezone = "Europe/Luxembourg"
+aliases = []
+
+[[cities]]
+name = "Madrid"
+country = "Spain"
+code = "ES"
+timezone = "Europe/Madrid"
+aliases = ["マドリード", "马德里", "마드리드"]
+
+[[cities]]
+name = "Barcelona"
+country = "Spain"
+code = "ES"
+timezone = "Europe/Madrid"
+aliases = ["バルセロナ", "巴塞罗那", "바르셀로나"]
+
+[[cities]]
+name = "Lisbon"
+country = "Portugal"
+code = "PT"
+timezone = "Europe/Lisbon"
+aliases = ["Lisboa"]
+
+[[cities]]
+name = "Porto"
+country = "Portugal"
+code = "PT"
+timezone = "Europe/Lisbon"
+aliases = []
+
+[[cities]]
+name = "Milan"
+country = "Italy"
+code = "IT"
+timezone = "Europe/Rome"
+aliases = ["Milano", "ミラノ", "米兰"]
+
+[[cities]]
+name = "Rome"
+country = "Italy"
+code = "IT"
+timezone = "Europe/Rome"
+aliases = ["Roma", "ローマ", "罗马"]
+
+[[cities]]
+name = "Copenhagen"
+country = "Denmark"
+code = "DK"
+timezone = "Europe/Copenhagen"
+aliases = []
+
+[[cities]]
+name = "Stockholm"
+country = "Sweden"
+code = "SE"
+timezone = "Europe/Stockholm"
+aliases = []
+
+[[cities]]
+name = "Oslo"
+country = "Norway"
+code = "NO"
+timezone = "Europe/Oslo"
+aliases = []
+
+[[cities]]
+name = "Helsinki"
+country = "Finland"
+code = "FI"
+timezone = "Europe/Helsinki"
+aliases = []
+
+[[cities]]
+name = "Warsaw"
+country = "Poland"
+code = "PL"
+timezone = "Europe/Warsaw"
+aliases = ["Warszawa"]
+
+[[cities]]
+name = "Krakow"
+country = "Poland"
+code = "PL"
+timezone = "Europe/Warsaw"
+aliases = ["Kraków"]
+
+[[cities]]
+name = "Prague"
+country = "Czechia"
+code = "CZ"
+timezone = "Europe/Prague"
+aliases = ["Praha"]
+
+[[cities]]
+name = "Budapest"
+country = "Hungary"
+code = "HU"
+timezone = "Europe/Budapest"
+aliases = []
+
+[[cities]]
+name = "New York"
+country = "United States"
+code = "US"
+timezone = "America/New_York"
+aliases = ["ニューヨーク", "纽约", "紐約", "뉴욕", "Nueva York", "Nova York", "Brooklyn"]
+
+[[cities]]
+name = "Newark"
+country = "United States"
+code = "US"
+timezone = "America/New_York"
+aliases = []
+
+[[cities]]
+name = "Boston"
+country = "United States"
+code = "US"
+timezone = "America/New_York"
+aliases = ["ボストン", "波士顿", "波士頓", "보스턴"]
+
+[[cities]]
+name = "Philadelphia"
+country = "United States"
+code = "US"
+timezone = "America/New_York"
+aliases = []
+
+[[cities]]
+name = "Washington, D.C."
+country = "United States"
+code = "US"
+timezone = "America/New_York"
+aliases = ["Washington DC", "Washington D.C."]
+
+[[cities]]
+name = "Atlanta"
+country = "United States"
+code = "US"
+timezone = "America/New_York"
+aliases = []
+
+[[cities]]
+name = "Orlando"
+country = "United States"
+code = "US"
+timezone = "America/New_York"
+aliases = []
+
+[[cities]]
+name = "Miami"
+country = "United States"
+code = "US"
+timezone = "America/New_York"
+aliases = []
+
+[[cities]]
+name = "Detroit"
+country = "United States"
+code = "US"
+timezone = "America/Detroit"
+aliases = []
+
+[[cities]]
+name = "Chicago"
+country = "United States"
+code = "US"
+timezone = "America/Chicago"
+aliases = ["シカゴ", "芝加哥", "시카고"]
+
+[[cities]]
+name = "Houston"
+country = "United States"
+code = "US"
+timezone = "America/Chicago"
+aliases = []
+
+[[cities]]
+name = "Dallas"
+country = "United States"
+code = "US"
+timezone = "America/Chicago"
+aliases = []
+
+[[cities]]
+name = "Austin"
+country = "United States"
+code = "US"
+timezone = "America/Chicago"
+aliases = []
+
+[[cities]]
+name = "San Antonio"
+country = "United States"
+code = "US"
+timezone = "America/Chicago"
+aliases = []
+
+[[cities]]
+name = "Nashville"
+country = "United States"
+code = "US"
+timezone = "America/Chicago"
+aliases = []
+
+[[cities]]
+name = "Minneapolis"
+country = "United States"
+code = "US"
+timezone = "America/Chicago"
+aliases = []
+
+[[cities]]
+name = "Denver"
+country = "United States"
+code = "US"
+timezone = "America/Denver"
+aliases = []
+
+[[cities]]
+name = "Phoenix"
+country = "United States"
+code = "US"
+timezone = "America/Phoenix"
+aliases = []
+
+[[cities]]
+name = "Las Vegas"
+country = "United States"
+code = "US"
+timezone = "America/Los_Angeles"
+aliases = []
+
+[[cities]]
+name = "Los Angeles"
+country = "United States"
+code = "US"
+timezone = "America/Los_Angeles"
+aliases = ["ロサンゼルス", "洛杉矶", "洛杉磯", "로스앤젤레스", "Hollywood"]
+
+[[cities]]
+name = "Anaheim"
+country = "United States"
+code = "US"
+timezone = "America/Los_Angeles"
+aliases = []
+
+[[cities]]
+name = "San Diego"
+country = "United States"
+code = "US"
+timezone = "America/Los_Angeles"
+aliases = []
+
+[[cities]]
+name = "San Francisco"
+country = "United States"
+code = "US"
+timezone = "America/Los_Angeles"
+aliases = ["旧金山", "舊金山", "サンフランシスコ", "샌프란시스코"]
+
+[[cities]]
+name = "San Jose"
+country = "United States"
+code = "US"
+timezone = "America/Los_Angeles"
+aliases = []
+
+[[cities]]
+name = "Oakland"
+country = "United States"
+code = "US"
+timezone = "America/Los_Angeles"
+aliases = []
+
+[[cities]]
+name = "Seattle"
+country = "United States"
+code = "US"
+timezone = "America/Los_Angeles"
+aliases = ["西雅图", "西雅圖", "シアトル", "시애틀"]
+
+[[cities]]
+name = "Portland"
+country = "United States"
+code = "US"
+timezone = "America/Los_Angeles"
+aliases = []
+
+[[cities]]
+name = "Honolulu"
+country = "United States"
+code = "US"
+timezone = "Pacific/Honolulu"
+aliases = []
+
+[[cities]]
+name = "Toronto"
+country = "Canada"
+code = "CA"
+timezone = "America/Toronto"
+aliases = ["トロント", "多伦多", "多倫多", "토론토"]
+
+[[cities]]
+name = "Montreal"
+country = "Canada"
+code = "CA"
+timezone = "America/Toronto"
+aliases = ["Montréal"]
+
+[[cities]]
+name = "Ottawa"
+country = "Canada"
+code = "CA"
+timezone = "America/Toronto"
+aliases = []
+
+[[cities]]
+name = "Vancouver"
+country = "Canada"
+code = "CA"
+timezone = "America/Vancouver"
+aliases = ["バンクーバー", "温哥华", "溫哥華", "밴쿠버"]
+
+[[cities]]
+name = "Calgary"
+country = "Canada"
+code = "CA"
+timezone = "America/Edmonton"
+aliases = []
+
+[[cities]]
+name = "Mexico City"
+country = "Mexico"
+code = "MX"
+timezone = "America/Mexico_City"
+aliases = ["Ciudad de México", "CDMX", "墨西哥城"]
+
+[[cities]]
+name = "Guadalajara"
+country = "Mexico"
+code = "MX"
+timezone = "America/Mexico_City"
+aliases = ["グアダラハラ", "瓜达拉哈拉", "과달라하라"]
+
+[[cities]]
+name = "Monterrey"
+country = "Mexico"
+code = "MX"
+timezone = "America/Monterrey"
+aliases = []
+
+[[cities]]
+name = "São Paulo"
+country = "Brazil"
+code = "BR"
+timezone = "America/Sao_Paulo"
+aliases = ["Sao Paulo", "サンパウロ", "圣保罗", "聖保羅", "상파울루"]
+
+[[cities]]
+name = "Rio de Janeiro"
+country = "Brazil"
+code = "BR"
+timezone = "America/Sao_Paulo"
+aliases = []
+
+[[cities]]
+name = "Belo Horizonte"
+country = "Brazil"
+code = "BR"
+timezone = "America/Sao_Paulo"
+aliases = []
+
+[[cities]]
+name = "Curitiba"
+country = "Brazil"
+code = "BR"
+timezone = "America/Sao_Paulo"
+aliases = []
+
+[[cities]]
+name = "Brasília"
+country = "Brazil"
+code = "BR"
+timezone = "America/Sao_Paulo"
+aliases = ["Brasilia"]
+
+[[cities]]
+name = "Porto Alegre"
+country = "Brazil"
+code = "BR"
+timezone = "America/Sao_Paulo"
+aliases = []
+
+[[cities]]
+name = "Buenos Aires"
+country = "Argentina"
+code = "AR"
+timezone = "America/Argentina/Buenos_Aires"
+aliases = []
+
+[[cities]]
+name = "Santiago"
+country = "Chile"
+code = "CL"
+timezone = "America/Santiago"
+aliases = []
+
+[[cities]]
+name = "Bogotá"
+country = "Colombia"
+code = "CO"
+timezone = "America/Bogota"
+aliases = ["Bogota"]
+
+[[cities]]
+name = "Lima"
+country = "Peru"
+code = "PE"
+timezone = "America/Lima"
+aliases = []
+

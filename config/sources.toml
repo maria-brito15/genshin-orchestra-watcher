@@ -1,0 +1,135 @@
+# Trusted-source registry. Edit this file to change what the watcher trusts;
+# no Python changes are needed. Check your edit with:
+#   python -m genshin_watcher check-config
+#
+# Trust tiers
+#   1 FIRST_PARTY  HoYoverse / miHoYo themselves            ([first_party], [[feeds]])
+#   2 PARTNER      Dedicated official concert sites          ([[partners]])
+#   3 LINKED       A page that tier 1 or 2 links to directly (derived at run time)
+#   - anything else is UNVERIFIED and never causes an alert.
+
+[first_party]
+# Sub-domains are included. Do NOT add hoyolab.com: anyone can post articles
+# there. HoYoLAB's official news feed is covered by [[feeds]] below.
+hosts = ["hoyoverse.com", "mihoyo.com"]
+# HoYoverse's own link shortener. It is followed, never trusted by itself.
+shorteners = ["hoyo.link"]
+
+# ---------------------------------------------------------------- feeds
+# Public JSON behind the news sections of the official sites.
+
+[[feeds]]
+name = "Genshin website"
+kind = "website"
+url = "https://sg-public-api-static.hoyoverse.com/content_v2_user/app/a1b1f9d3315447cc/getContentList?iAppId=32&iChanId=395&iPageSize=50&iPage=1&sLangKey={lang}"
+post_url = "https://genshin.hoyoverse.com/{short}/news/detail/{id}"
+languages = ["en-us", "ja-jp", "zh-tw", "ko-kr", "pt-pt", "es-es", "fr-fr", "de-de"]
+
+[[feeds]]
+name = "Genshin website (mainland China)"
+kind = "website"
+url = "https://api-takumi-static.mihoyo.com/content_v2_user/app/16471662a82d418a/getContentList?iAppId=43&iChanId=719&iPageSize=50&iPage=1&sLangKey={lang}"
+post_url = "https://ys.mihoyo.com/main/news/detail/{id}"
+languages = ["zh-cn"]
+
+# type: 1 = notices, 2 = events, 3 = info (where the 2024 tour was announced).
+[[feeds]]
+name = "HoYoLAB official notices"
+kind = "hoyolab"
+url = "https://bbs-api-os.hoyolab.com/community/post/wapi/getNewsList?gids=2&page_size=30&type=1"
+detail_url = "https://bbs-api-os.hoyolab.com/community/post/wapi/getPostFull?post_id={id}"
+post_url = "https://www.hoyolab.com/article/{id}"
+languages = ["en-us"]
+
+[[feeds]]
+name = "HoYoLAB official events"
+kind = "hoyolab"
+url = "https://bbs-api-os.hoyolab.com/community/post/wapi/getNewsList?gids=2&page_size=30&type=2"
+detail_url = "https://bbs-api-os.hoyolab.com/community/post/wapi/getPostFull?post_id={id}"
+post_url = "https://www.hoyolab.com/article/{id}"
+languages = ["en-us"]
+
+[[feeds]]
+name = "HoYoLAB official info"
+kind = "hoyolab"
+url = "https://bbs-api-os.hoyolab.com/community/post/wapi/getNewsList?gids=2&page_size=50&type=3"
+detail_url = "https://bbs-api-os.hoyolab.com/community/post/wapi/getPostFull?post_id={id}"
+post_url = "https://www.hoyolab.com/article/{id}"
+languages = ["en-us", "ja-jp", "ko-kr", "zh-tw"]
+
+# ------------------------------------------------------------- partners
+# Official concert sites. `evidence_url` must be a first-party page (or data
+# file) that links to the site: that link is the proof of authorization.
+# `requires` = text that must still be on the page, so that a lapsed domain
+# bought by someone else stops being trusted.
+
+[[partners]]
+name = "GENSHIN CONCERT (Japan)"
+organizer = "Sony Music Solutions Inc."
+url = "https://genshin-symphony.com/"
+scope = "genshin-symphony.com/"
+requires = ["miHoYo", "HoYoverse"]
+evidence_url = "https://act.hoyoverse.com/puzzle/hk4e/pz_BBKuNRQ_kM/index.html"
+evidence = "Linked from HoYoverse's official 2023 and 2024 GENSHIN CONCERT TOUR pages"
+
+[[partners]]
+name = "GENSHIN CONCERT TOUR (Europe)"
+organizer = "Concertbüro Zahlmann GmbH"
+url = "https://www.genshinconcert.live/"
+scope = "genshinconcert.live/"
+requires = ["licensed by miHoYo", "licensed by HoYoverse"]
+evidence_url = "https://act.hoyoverse.com/puzzle/hk4e/pz_BBKuNRQ_kM/index.html"
+evidence = "Linked from HoYoverse's official 2024 GENSHIN CONCERT TOUR page"
+
+[[partners]]
+name = "Genshin Concert (Americas / Europe)"
+organizer = "AWR Music Productions, LLC"
+url = "https://www.genshinconcert.com/"
+scope = "genshinconcert.com/"
+requires = ["licensed by miHoYo", "licensed by HoYoverse"]
+evidence_url = "https://webstatic.hoyoverse.com/admin/mi18n/hk4e_global/m20230726hy35sz3lz4/m20230726hy35sz3lz4-en-us.json"
+evidence = "Linked from HoYoverse's official 2023 GENSHIN CONCERT TOUR page"
+
+# ----------------------------------------------------------- exclusions
+# Productions that are never alerted on, even when HoYoverse promotes them.
+# HoYoFair is HoYoverse's *fan-work* programme ("HoYoFair Fan Concert"), so it
+# falls under "reject fan-made". Delete the entry to be alerted about it.
+
+[exclusions]
+productions = ["HoYoFair"]
+
+# --------------------------------------------------------------- search
+# Optional discovery through Tavily (1 credit per query). 14 queries a day is
+# about 430 credits a month, inside the free 1,000.
+
+[search]
+max_results = 10
+time_range = "month"
+max_lead_pages = 10
+# Searches restricted to trusted sites.
+official_queries = [
+  "GENSHIN CONCERT tour official tickets",
+  "原神 音乐会 巡演 官方",
+]
+# Open-web searches, one or more per language.
+queries = [
+  "Genshin Impact official orchestra concert tour tickets",
+  "GENSHIN CONCERT new dates announced venue presale",
+  "Genshin Impact symphony concert HoYoverse licensed",
+  "原神 コンサート オーケストラ 公演 チケット",
+  "原神 音乐会 巡演 门票 开售",
+  "原神 音樂會 巡演 售票",
+  "원신 콘서트 오케스트라 티켓 예매",
+  "Genshin Impact concerto orquestra ingressos",
+  "Genshin Impact concierto orquesta entradas",
+  "Genshin Impact concert orchestre billets",
+  "Genshin Impact Konzert Orchester Tickets",
+  "Genshin Concert Ticketmaster Eventim SISTIC",
+]
+
+# ----------------------------------------------------------- monitoring
+
+[monitoring]
+# Official posts older than this are ignored. It must be longer than any gap
+# between runs; it also keeps the first run from reporting old news.
+lookback_days = 30

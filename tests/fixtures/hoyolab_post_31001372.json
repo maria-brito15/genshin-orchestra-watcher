@@ -1,0 +1,12 @@
+{
+ "retcode": 0,
+ "data": {
+  "post": {
+   "post": {
+    "post_id": "31001372",
+    "subject": "GENSHIN CONCERT TOUR Details Announced",
+    "structured_content": "[{\"insert\":{\"image\":\"https://upload-os-bbs.hoyolab.com/upload/2024/07/11/4bb87e86ff01c79d5e9b6e4ea81dedb5_3289889622108085027.png\"},\"attributes\":{\"align\":\"img-center\",\"height\":1080,\"width\":1920,\"size\":\"3965300\"}},{\"insert\":\"Dear Traveler, amidst the gentle breeze, a familiar melody reaches you. The tales of your journey will harmonize into notes, bringing us together in real life.\",\"attributes\":{\"bold\":true,\"color\":\"#ff9201\",\"size\":\"4\"}},{\"insert\":\"\\n\\n\",\"attributes\":{\"align\":\"center\"}},{\"insert\":\"Please visit the official event website to learn more about the sessions and ticketing information for the GENSHIN CONCERT.\",\"attributes\":{\"bold\":true,\"color\":\"#007c77\",\"size\":\"4\"}},{\"insert\":\"\\n\\n\",\"attributes\":{\"align\":\"center\"}},{\"insert\":\"https://hoyo.link/eM8jFQAL\",\"attributes\":{\"link\":\"https://hoyo.link/eM8jFQAL\",\"bold\":true,\"size\":\"4\"}},{\"insert\":\"\\n\",\"attributes\":{\"header\":4,\"align\":\"center\"}},{\"insert\":{\"image\":\"https://upload-os-bbs.hoyolab.com/upload/2024/07/11/03ab3dd3e75e600ab1a879318fb84063_1720450448108170507.jpg\"},\"attributes\":{\"align\":\"img-center\",\"height\":3560,\"width\":2480,\"size\":\"1083275\"}},{\"insert\":{\"image\":\"https://upload-os-bbs.hoyolab.com/upload/2024/07/11/3e8db487fbec8c663faf0bc1292f0801_4575428189278209941.jpg\"},\"attributes\":{\"align\":\"img-center\",\"height\":3560,\"width\":2480,\"size\":\"1089421\"}},{\"insert\":\"\\n\",\"attributes\":{\"align\":\"center\"}}]"
+   }
+  }
+ }
+}

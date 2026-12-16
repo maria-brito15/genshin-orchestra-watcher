@@ -1,194 +1,220 @@
 # Genshin Orchestra Watcher
 
-Checks once a day for **official** Genshin Impact orchestral concerts anywhere in the world and emails you when one is
-announced, when dates or venues are added, and when ticket information changes.
+**Português** · [English](README.en.md)
 
-It runs entirely on GitHub Actions. No server, no computer left on.
+Monitor que procura, uma vez por dia, concertos orquestrais **oficiais** de Genshin Impact no mundo todo e avisa por e-mail quando um é anunciado ou muda. Roda inteiro no GitHub Actions, sem servidor. Os e-mails e os logs são em inglês.
 
-> Independent personal project. Not affiliated with or endorsed by HoYoverse.
+![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
+![tests pytest](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)
 
-## How it decides that a concert is official
+> Projeto pessoal e independente, sem vínculo com a HoYoverse.
 
-Wording, logos and search results are never proof: in December 2026 a listing with no visible authorization named
-"HoYoverse" as the performer. Trust comes only from **where** something is published.
+## Sumário
 
-| Tier | Source | Example | Can trigger an alert |
-|---|---|---|---|
-| 1 | HoYoverse itself | news feeds, `act.hoyoverse.com` event pages | Yes |
-| 2 | Registered concert site that HoYoverse has linked to, still showing its licence notice | `genshin-symphony.com` | Yes |
-| 3 | A page linked directly from a tier 1 or 2 concert page | the ticket shop for one city | Yes |
-| – | Everything else | listings, news articles, fan pages | **No** (`UNVERIFIED` or `REJECTED`) |
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias](#tecnologias)
+- [Como funciona](#como-funciona)
+- [Como configurar no GitHub](#como-configurar-no-github)
+- [Como executar localmente](#como-executar-localmente)
+- [Uso no dia a dia](#uso-no-dia-a-dia)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Decisões de implementação](#decisões-de-implementação)
+- [Segurança](#segurança)
+- [Testes](#testes)
+- [Limites](#limites)
+- [Solução de problemas](#solução-de-problemas)
 
-Every email lists the evidence for each event. Unconfirmed finds appear only in the run summary on GitHub, so you can judge
-them yourself.
+## Funcionalidades
 
-HoYoFair concerts are skipped by default, because HoYoverse presents HoYoFair as a fan-work programme. To be alerted about
-them, delete the entry under `[exclusions]` in `config/sources.toml`.
+- Leitura dos canais oficiais de notícias em nove idiomas e do HoYoLAB
+- Leitura das páginas de evento da HoYoverse e de três sites oficiais de concertos
+- Busca opcional na web, também em nove idiomas
+- E-mail com cidade, local, datas, horários, ingressos, preços e as provas de que o evento é oficial
+- Aviso único por evento, e outro só quando algo importante muda
+- Resumo de cada execução no GitHub, com as fontes que falharam e os achados não confirmados
 
-## What is monitored
+## Tecnologias
 
-- The Genshin news feeds in nine languages (English, Japanese, Simplified and Traditional Chinese, Korean, Portuguese,
-  Spanish, French, German) and HoYoLAB's official feeds. The 2024 tour appeared on HoYoLAB but not in the website feed, which is why both are read.
-- HoYoverse event pages linked from those posts, including their dates, venues and partner links.
-- The three known official concert sites.
-- Optionally, the web in nine languages through the Tavily search API. This finds official pages the feeds do not mention.
+| Camada | Escolha |
+|---|---|
+| Linguagem | Python 3.12+ |
+| Requisições e HTML | `requests` e `beautifulsoup4` |
+| Busca na web | API Tavily, opcional |
+| E-mail | SMTP com TLS, em HTML e texto puro |
+| Armazenamento | Arquivo JSON no próprio repositório |
+| Testes | pytest e Ruff |
+| Agendamento | GitHub Actions |
 
-## Set it up
+## Como funciona
 
-You need a GitHub account and an email account that can send mail. Allow about 15 minutes.
+1. O GitHub Actions inicia a verificação todos os dias às 12h no horário do Pacífico (`America/Los_Angeles`), com ajuste automático ao horário de verão.
+2. O sistema lê as fontes oficiais e segue os links das publicações sobre concertos.
+3. Cada página é classificada pela origem, e só as oficiais geram aviso.
+4. Datas, locais e ingressos são extraídos e comparados com o que já era conhecido.
+5. As novidades são enviadas por e-mail, e o arquivo de eventos é salvo no repositório.
 
-### 1. Create the repository
+### O que conta como oficial
 
-Use a **private** repository. From this folder:
+Texto, logotipo e resultado de busca nunca servem como prova. O que vale é **onde** a informação foi publicada:
+
+| Nível | Origem | Gera aviso |
+|---|---|---|
+| 1 | Páginas da própria HoYoverse | Sim |
+| 2 | Site de concertos cadastrado, que a HoYoverse já divulgou e que ainda mostra o aviso de licença | Sim |
+| 3 | Página com link direto em uma página de concerto dos níveis 1 ou 2, como a venda de ingressos | Sim |
+| – | Todo o resto: agendas, notícias e páginas de fãs | Não, aparece só no resumo da execução |
+
+### Quando chega um e-mail
+
+| Situação | E-mail |
+|---|---|
+| Novo anúncio, cidade ou data | Sim, uma vez |
+| Mudança em ingressos, preços, local ou horário, ou cancelamento | Sim, com o valor antigo e o novo |
+| Evento já avisado, visto de novo ou em outra fonte | Não |
+| Fonte fora do ar ou informação que sumiu da página | Não |
+| Evento sem prova de que é oficial | Não |
+
+Se o envio falhar, o evento fica pendente e a próxima execução tenta de novo.
+
+## Como configurar no GitHub
+
+É preciso ter um repositório **privado** com este código na branch padrão e uma conta de e-mail com SMTP. Para criar o repositório a partir de uma cópia local:
 
 ```bash
 gh repo create genshin-orchestra-watcher --private --source=. --push
 ```
 
-Without the `gh` tool: create an empty private repository on github.com, then run the two commands GitHub shows under
-"push an existing repository".
+1. **Senha do e-mail.** No Gmail, ative a verificação em duas etapas e crie uma [senha de app](https://myaccount.google.com/apppasswords). A senha normal não funciona.
+2. **Chave de busca, opcional.** Crie uma conta na [Tavily](https://app.tavily.com). O plano gratuito tem 1.000 créditos por mês, e o projeto usa cerca de 430.
+3. **Secrets.** Em **Settings → Secrets and variables → Actions**, cadastre as variáveis abaixo.
+4. **Teste do e-mail.** Na aba **Actions**, ative os workflows se o GitHub pedir. Abra **Monitor official concerts → Run workflow** e escolha `test-email`. Deve chegar uma mensagem com `[TEST]` no assunto. Veja também o spam.
+5. **Primeira verificação.** Rode de novo com `run` e leia o resumo. Zero eventos novos é o normal quando não há turnê anunciada.
 
-### 2. Get an email password for the app
+Depois disso, a verificação diária acontece sozinha.
 
-For Gmail: turn on 2-Step Verification, then create an **App Password** at <https://myaccount.google.com/apppasswords>.
-Your normal password will not work. Other providers work too, as long as they offer SMTP with TLS on port 587 or 465.
+### Variáveis de ambiente
 
-### 3. Get a search key (optional, recommended)
+| Variável | Obrigatória | Padrão | Uso |
+|---|---|---|---|
+| `EMAIL_HOST` | sim | – | Servidor SMTP. No Gmail, `smtp.gmail.com` |
+| `EMAIL_USER` | sim | – | Conta que envia |
+| `EMAIL_PASSWORD` | sim | – | Senha de app |
+| `EMAIL_TO` | sim | – | Quem recebe. Separe vários endereços com vírgula |
+| `EMAIL_PORT` | não | `587` | `587` ou `465` |
+| `EMAIL_FROM` | não | `EMAIL_USER` | Remetente exibido |
+| `TAVILY_API_KEY` | não | – | Ativa a busca na web |
 
-Sign up at <https://app.tavily.com> and copy the API key. The free plan has 1,000 credits a month and needs no card. The
-default settings use 14 a day, about 430 a month.
-
-### 4. Add the secrets
-
-In the repository: **Settings → Secrets and variables → Actions → New repository secret**.
-
-| Secret | Required | Value |
-|---|---|---|
-| `EMAIL_HOST` | Yes | `smtp.gmail.com` for Gmail |
-| `EMAIL_USER` | Yes | the sending account |
-| `EMAIL_PASSWORD` | Yes | the App Password |
-| `EMAIL_TO` | Yes | where alerts go; separate several with commas |
-| `EMAIL_PORT` | No | `587` (default) or `465` |
-| `EMAIL_FROM` | No | defaults to `EMAIL_USER` |
-| `TAVILY_API_KEY` | No | the key from step 3 |
-
-Or in a terminal, which asks for each value: `gh secret set EMAIL_HOST`, and so on.
-
-### 5. Enable Actions and check delivery
-
-1. Open the **Actions** tab. If GitHub asks, enable workflows.
-2. Choose **Monitor official concerts → Run workflow**, pick **test-email**, and run it.
-3. A message starting with `[TEST]` should arrive within a minute. Check spam too.
-
-### 6. Do the first real run
-
-Run the workflow again with **run**. Open the run to read its summary. Zero new events is the normal result when no tour is
-announced. The workflow then commits `data/seen_events.json`, which shows that saving works.
-
-### 7. Daily monitoring
-
-Nothing to do. Once the workflow is on the default branch it runs **every day at 12:00 PM Pacific time**
-(`America/Los_Angeles`), and follows daylight saving by itself.
-
-## Good to know about timing
-
-- This is a daily check, not a live feed. A new announcement can take **up to about a day** to reach you.
-- GitHub may start scheduled runs late, or occasionally drop one, at busy times such as the top of the hour. Nothing is
-  lost: each run looks back 30 days.
-- In a *public* repository GitHub switches schedules off after 60 days without activity. The daily database commit counts as
-  activity, and private repositories are not affected.
-
-## Everyday use
-
-**Read the logs:** Actions → a run → Summary. It lists failed sources, official posts about concerts, and unconfirmed finds.
-
-**Workflow modes:** `run` is normal. `dry-run` checks everything but sends nothing and saves nothing. `test-email` sends an
-invented sample.
-
-**Change the time:** edit `cron` and `timezone` in `.github/workflows/monitor.yml`.
-
-**Trust a new official site:** when HoYoverse links to a new concert site, its shows are picked up automatically through that
-link. To keep watching the site in future years, copy a `[[partners]]` block in `config/sources.toml`. `evidence_url` must be
-the HoYoverse page that links to it; the check refuses anything else. Then run `check-config`, as shown below.
-
-**Add a city:** concerts in unlisted cities can be missed when a page has no structured data. Add a row to
-`config/cities.toml`.
-
-### Run it on your computer
+## Como executar localmente
 
 ```bash
-python3 -m venv .venv && . .venv/bin/activate      # Python 3.12 or newer
-pip install --require-hashes -r requirements-dev.txt
-cp .env.example .env                               # fill in; never commit it
-export PYTHONPATH=src
+git clone https://github.com/maria-brito15/genshin-orchestra-watcher.git
+cd genshin-orchestra-watcher
+```
 
-python -m genshin_watcher check-config
-python -m genshin_watcher run --dry-run            # email preview goes to out/
-python -m genshin_watcher test-email
+```bash
+python3 -m venv .venv
+source .venv/bin/activate   # no Windows: .venv\Scripts\activate
+pip install --require-hashes -r requirements-dev.txt
+cp .env.example .env        # preencha os valores
+export PYTHONPATH=src       # no Windows: set PYTHONPATH=src
+python -m genshin_watcher run --dry-run
+```
+
+**Nunca envie o `.env` ao repositório.**
+
+| Comando | O que faz |
+|---|---|
+| `python -m genshin_watcher run` | Verifica, envia os e-mails e salva |
+| `python -m genshin_watcher run --dry-run` | Verifica sem enviar nem salvar. Se houver aviso, a prévia fica em `out/` |
+| `python -m genshin_watcher test-email` | Envia um e-mail de teste, com evento inventado |
+| `python -m genshin_watcher check-config` | Confere os arquivos de configuração |
+
+## Uso no dia a dia
+
+| Tarefa | Como fazer |
+|---|---|
+| Ver o resultado de uma execução | **Actions** → execução → **Summary** |
+| Mudar o horário | Edite `cron` e `timezone` em `.github/workflows/monitor.yml` |
+| Cadastrar um site oficial | Copie um bloco `[[partners]]` em `config/sources.toml`. O `evidence_url` deve ser a página da HoYoverse que tem o link para o site |
+| Adicionar uma cidade | Inclua uma linha em `config/cities.toml` |
+| Receber avisos do HoYoFair | Apague a entrada dele em `[exclusions]`, em `config/sources.toml` |
+
+Depois de mudar a configuração, rode `check-config`.
+
+## Estrutura do projeto
+
+```
+.github/workflows/
+├── monitor.yml          # verificação diária e execução manual
+└── tests.yml            # testes
+config/
+├── sources.toml         # fontes confiáveis, exclusões e busca
+└── cities.toml          # cidades e fusos horários
+data/seen_events.json    # eventos já conhecidos
+src/genshin_watcher/
+├── cli.py               # comandos e resumo da execução
+├── pipeline.py          # uma execução, do início ao fim
+├── sources/             # canais oficiais e busca na web
+├── http.py              # novas tentativas, limites, robots.txt e validação de URLs
+├── documents.py         # transforma páginas em texto
+├── relevance.py         # identifica textos sobre concertos de Genshin
+├── verification.py      # decide se a fonte é oficial
+├── extraction.py        # datas, locais, preços e ingressos
+├── tracker.py           # o que é novo e o que mudou
+├── storage.py           # gravação segura do JSON
+└── notify.py            # e-mails
+tests/                   # testes com cópias de páginas reais
+```
+
+## Decisões de implementação
+
+- **Na dúvida, não avisa.** Um alerta falso é pior do que um evento perdido. O que não tem prova fica só no resumo.
+- **Nada inventado.** Informação ausente aparece como não anunciada ou não verificada.
+- **Banco em JSON no repositório.** Dispensa servidor e mantém o histórico no Git.
+- **Janela de 30 dias.** Cada execução relê as publicações recentes, então uma execução perdida não perde anúncios.
+- **HoYoFair fora por padrão.** A HoYoverse o apresenta como um programa de obras de fãs, e o foco aqui são os concertos orquestrais oficiais.
+
+## Segurança
+
+- Credenciais só nos Secrets do GitHub ou no `.env` local, e nunca nos logs
+- Scripts das páginas nunca são executados
+- Redirecionamentos verificados e endereços de rede privada bloqueados
+- Dependências fixadas por hash e actions fixadas por commit
+- Workflows com o mínimo de permissões
+
+## Testes
+
+```bash
+ruff check .
 pytest
 ```
 
-## When an email is sent
+Os testes não acessam a internet nem enviam e-mails. No GitHub, rodam em Python 3.12, 3.13 e 3.14.
 
-| Situation | Email |
+## Limites
+
+- **Verificação diária.** Um anúncio pode levar cerca de um dia para chegar. O GitHub também pode atrasar ou pular uma execução.
+- **Redes sociais.** X, Facebook, Instagram, Weibo e YouTube não são lidos diretamente.
+- **Imagens.** O texto de pôsteres não é lido. O aviso chega com o link, mas sem as datas.
+- **Sites bloqueados.** Eventim e Ticketmaster recusaram o acesso automático nos testes, então ingressos esgotados podem passar despercebidos. O site da 54 Entertainment depende de JavaScript e também não é lido.
+- **E-mail repetido.** Pode acontecer se o envio funcionar e o GitHub falhar ao salvar o arquivo de eventos.
+- **Repositório público.** O GitHub desativa agendamentos após 60 dias sem atividade. Isso não afeta repositórios privados.
+
+## Solução de problemas
+
+| Sintoma | Causa e solução |
 |---|---|
-| New official announcement, city or date | Yes, once |
-| Ticket status, prices, sale dates, ticket link, venue, time or cancellation changed | One update showing old and new values |
-| Same event seen again, or reported by another source | No |
-| A source is down, or a detail disappears from a page | No |
-| Teasers, setlists, merchandise for a known concert | No |
-| Not proven official | No; listed in the run summary |
+| `Missing email settings` | Faltam Secrets. Cadastre os que a mensagem cita. |
+| `The mail server rejected the login (code 535)` | Use uma senha de app e confira `EMAIL_USER`. |
+| `The mail server does not offer TLS on this port` | Use a porta `587` ou `465` em `EMAIL_PORT`. |
+| A execução deu certo, mas não chegou e-mail | É normal com zero eventos novos. Confira o envio com `test-email`. |
+| `has failed 3 runs in a row` | A fonte mudou de endereço ou formato. Atualize ou remova em `config/sources.toml`. |
+| `Licence notice missing or site moved` | O site de concertos mudou. Confira a página antes de editar `requires`. |
+| `HTTP 401` ou `HTTP 432` na busca | Chave errada ou créditos do mês esgotados. As fontes oficiais continuam funcionando. |
+| `The event database could not be saved` | Confira **Settings → Actions → General → Workflow permissions** e as regras de proteção da branch. |
+| `The event database is unreadable` | Restaure uma versão anterior: `git checkout <commit> -- data/` |
 
-If delivery fails, the event stays pending and the next run tries again.
+---
 
-## Troubleshooting
-
-| What you see | What to do |
-|---|---|
-| `Missing email settings: ...` | Add the named secrets (step 4) |
-| `The mail server rejected the login (code 535)` | Use an App Password; check `EMAIL_USER` |
-| `The mail server does not offer TLS on this port` | Set `EMAIL_PORT` to 587 or 465 |
-| Run is green but no email | Normal if the summary says 0 new events. Check delivery with `test-email` |
-| `... has failed 3 runs in a row` | That source moved or changed format. Open its URL and update or remove it in `config/sources.toml` |
-| `Licence notice missing or site moved` | The concert site changed. Look at it before editing `requires` |
-| `Web search ... HTTP 401` / `HTTP 432` | Wrong key / monthly credits used up. Official feeds still work |
-| `The event database could not be saved` | Check Settings → Actions → General → Workflow permissions, and branch protection rules |
-| `The event database is unreadable` | Restore an older version: `git log -- data/seen_events.json`, then `git checkout <commit> -- data/` |
-
-## Known limits
-
-- **Social media is not read directly.** X, Facebook, Instagram and Weibo require paid or approved access, and YouTube's and
-  Google News' feeds are closed to crawlers by their robots.txt. Something posted *only* there is found only if web search
-  surfaces an official page about it.
-- **Text inside images is not read.** If an announcement is only a poster, you still get an alert with the link, but without
-  dates.
-- **Some sites cannot be read.** Pages that need JavaScript or block automated visitors yield nothing. 54 Entertainment,
-  HoYoverse's 2024 partner for several Asian cities, is one of them.
-- **Ticket details depend on the seller.** Sold-out status and prices come from official pages and, where readable, the linked
-  ticket shop. Eventim and Ticketmaster refused automated visits in testing, so a sell-out there may go unnoticed. Anything missing is shown as "Not announced" or "Could not be verified", never guessed.
-- **A duplicate is possible in one rare case:** the email is sent, and then GitHub fails to save the database five times.
-
-## How it is built
-
-```text
-.github/workflows/   monitor.yml (daily run), tests.yml (CI)
-config/              sources.toml (who is trusted), cities.toml (places and timezones)
-data/                seen_events.json (event database) and its backup copy
-src/genshin_watcher/
-  cli.py             commands and run summary
-  pipeline.py        one run from start to finish
-  sources/           official feeds, web search
-  http.py            retries, rate limits, robots.txt, URL safety
-  documents.py       pages to text, including HoYoverse event pages
-  relevance.py       is this text about a Genshin concert?
-  verification.py    is this source official?
-  extraction.py      dates, places, prices, ticket status
-  tracker.py         what is new, what changed
-  storage.py         atomic JSON database
-  notify.py          email
-tests/               offline tests on saved copies of real pages
-```
-
-The only runtime libraries are `requests` and `beautifulsoup4`. Dependencies are pinned with hashes and GitHub Actions are
-pinned to commit IDs. Page content is treated as untrusted: scripts are never run, every redirect is checked, and links to
-private network addresses are refused.
+Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/)

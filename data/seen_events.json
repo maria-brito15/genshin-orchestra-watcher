@@ -1,9 +1,102 @@
 {
-  "schema_version": 1,
-  "meta": {},
   "events": {},
-  "posts": {},
   "leads": {},
-  "watch": {},
-  "sources": {}
+  "meta": {
+    "last_run_at": "2026-12-17T01:16:44+00:00"
+  },
+  "posts": {},
+  "schema_version": 1,
+  "sources": {
+    "GENSHIN CONCERT (Japan)": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "GENSHIN CONCERT TOUR (Europe)": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "Genshin Concert (Americas / Europe)": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "Genshin website (mainland China) [zh-cn]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "Genshin website [de-de]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "Genshin website [en-us]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "Genshin website [es-es]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "Genshin website [fr-fr]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "Genshin website [ja-jp]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "Genshin website [ko-kr]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "Genshin website [pt-pt]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "Genshin website [zh-tw]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "HoYoLAB official events [en-us]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "HoYoLAB official info [en-us]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "HoYoLAB official info [ja-jp]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "HoYoLAB official info [ko-kr]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "HoYoLAB official info [zh-tw]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    },
+    "HoYoLAB official notices [en-us]": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-17T01:16:44+00:00"
+    }
+  },
+  "watch": {}
 }

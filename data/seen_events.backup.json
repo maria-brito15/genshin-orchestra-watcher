@@ -1,8 +1,51 @@
 {
   "events": {},
-  "leads": {},
+  "leads": {
+    "https://asialive365.com/concerts/singapore": {
+      "first_seen": "2026-12-24T02:27:38+00:00",
+      "last_seen": "2026-12-24T02:27:38+00:00",
+      "reason": "Describes itself as not official (\"Inspired by\")",
+      "title": "Concerts in Singapore 2026-2027: Upcoming Shows & Tickets",
+      "verdict": "REJECTED"
+    },
+    "https://klconcert.com/zh-cn/venue/permaisuri-zarith-sofiah-opera-house-johor": {
+      "first_seen": "2026-12-24T02:27:38+00:00",
+      "last_seen": "2026-12-24T02:27:38+00:00",
+      "reason": "No official HoYoverse page or registered partner links to it",
+      "title": "Permaisuri Zarith Sofiah Opera House Johor 演唱会｜日期·场馆·门票 | KL Concert",
+      "verdict": "UNVERIFIED"
+    },
+    "https://klconcert.com/zh-tw/concert/genshin-impact-symphonic-band-concert": {
+      "first_seen": "2026-12-24T02:27:38+00:00",
+      "last_seen": "2026-12-24T02:27:38+00:00",
+      "reason": "No official HoYoverse page or registered partner links to it",
+      "title": "Genshin Impact (HoYoverse) 馬來西亞演唱會2027",
+      "verdict": "UNVERIFIED"
+    },
+    "https://tw.trip.com/events/%E5%85%AB%E6%89%93%E9%9D%88%E5%86%8D%E4%B9%9F++2027%E5%8E%9F%E7%A5%9E%E4%BA%A4%E9%9F%BF%E9%9F%B3%E6%A8%82%E6%9C%83-20261130": {
+      "first_seen": "2026-12-24T02:27:38+00:00",
+      "last_seen": "2026-12-24T02:27:38+00:00",
+      "reason": "No official HoYoverse page or registered partner links to it",
+      "title": "八打靈再也 · 2027《原神》交響音樂會 | 八打靈再也的日期及行程 | Trip.com",
+      "verdict": "UNVERIFIED"
+    },
+    "https://www.36kr.com/p/2970542446600073": {
+      "first_seen": "2026-12-24T02:27:38+00:00",
+      "last_seen": "2026-12-24T02:27:38+00:00",
+      "reason": "No official HoYoverse page or registered partner links to it",
+      "title": "黑悟空音乐会门票秒售罄，“杀入”乐坛的游戏公司们赚到钱了吗？-36氪",
+      "verdict": "UNVERIFIED"
+    },
+    "https://www.animenewsnetwork.com/interest/2022-09-26/evangelion-composer-shiro-sagisu-directs-genshin-impact-concert/.190191": {
+      "first_seen": "2026-12-24T02:27:38+00:00",
+      "last_seen": "2026-12-24T02:27:38+00:00",
+      "reason": "No official HoYoverse page or registered partner links to it",
+      "title": "Evangelion Composer Shiro Sagisu Directs Genshin Impact Concert - Interest - Anime News Network",
+      "verdict": "UNVERIFIED"
+    }
+  },
   "meta": {
-    "last_run_at": "2026-12-24T02:21:03+00:00"
+    "last_run_at": "2026-12-24T02:27:38+00:00"
   },
   "posts": {},
   "schema_version": 1,
@@ -10,93 +53,109 @@
     "GENSHIN CONCERT (Japan)": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "GENSHIN CONCERT TOUR (Europe)": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "Genshin Concert (Americas / Europe)": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "Genshin website (mainland China) [zh-cn]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "Genshin website [de-de]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "Genshin website [en-us]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "Genshin website [es-es]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "Genshin website [fr-fr]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "Genshin website [ja-jp]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "Genshin website [ko-kr]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "Genshin website [pt-pt]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "Genshin website [zh-tw]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "HoYoLAB official events [en-us]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "HoYoLAB official info [en-us]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "HoYoLAB official info [ja-jp]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "HoYoLAB official info [ko-kr]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "HoYoLAB official info [zh-tw]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
     },
     "HoYoLAB official notices [en-us]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-24T02:21:03+00:00"
+      "last_ok": "2026-12-24T02:27:38+00:00"
+    },
+    "Web search (Tavily)": {
+      "failures": 0,
+      "last_error": null,
+      "last_ok": "2026-12-24T02:27:38+00:00"
     }
   },
-  "watch": {}
+  "watch": {
+    "https://act.hoyoverse.com/puzzle/hk4e/pz_BBKuNRQ_kM/index.html": {
+      "added": "2026-12-24T02:27:38+00:00",
+      "announced": null,
+      "evidence": [],
+      "organizer": null,
+      "post_url": null,
+      "via_name": null,
+      "via_tier": 9,
+      "via_url": ""
+    }
+  }
 }

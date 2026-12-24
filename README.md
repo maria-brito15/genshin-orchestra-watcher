@@ -63,7 +63,7 @@ Texto, logotipo e resultado de busca nunca servem como prova. O que vale é **on
 | 1 | Páginas da própria HoYoverse | Sim |
 | 2 | Site de concertos cadastrado, que a HoYoverse já divulgou e que ainda mostra o aviso de licença | Sim |
 | 3 | Página com link direto em uma página de concerto dos níveis 1 ou 2, como a venda de ingressos | Sim |
-| – | Todo o resto: agendas, notícias e páginas de fãs | Não, aparece só no resumo da execução |
+| – | Todo o resto: agendas, notícias e páginas de fãs | Não. Vai no resumo e, sem prova contrária, no e-mail de não verificados |
 
 ### Quando chega um e-mail
 
@@ -73,7 +73,8 @@ Texto, logotipo e resultado de busca nunca servem como prova. O que vale é **on
 | Mudança em ingressos, preços, local ou horário, ou cancelamento | Sim, com o valor antigo e o novo |
 | Evento já avisado, visto de novo ou em outra fonte | Não |
 | Fonte fora do ar ou informação que sumiu da página | Não |
-| Evento sem prova de que é oficial | Não |
+| Achado novo sem prova de que é oficial | E-mail separado, `[UNVERIFIED]`, no máximo um por dia |
+| Evento que se declara de fãs ou não oficial | Não |
 
 Se o envio falhar, o evento fica pendente e a próxima execução tenta de novo.
 
@@ -86,7 +87,7 @@ gh repo create genshin-orchestra-watcher --private --source=. --push
 ```
 
 1. **Senha do e-mail.** No Gmail, ative a verificação em duas etapas e crie uma [senha de app](https://myaccount.google.com/apppasswords). A senha normal não funciona.
-2. **Chave de busca, opcional.** Crie uma conta na [Tavily](https://app.tavily.com). O plano gratuito tem 1.000 créditos por mês, e o projeto usa cerca de 430.
+2. **Chave de busca, opcional.** Crie uma conta na [Tavily](https://app.tavily.com). O plano gratuito tem 1.000 créditos por mês, e o projeto usa cerca de 460.
 3. **Secrets.** Em **Settings → Secrets and variables → Actions**, cadastre as variáveis abaixo.
 4. **Teste do e-mail.** Na aba **Actions**, ative os workflows se o GitHub pedir. Abra **Monitor official concerts → Run workflow** e escolha `test-email`. Deve chegar uma mensagem com `[TEST]` no assunto. Veja também o spam.
 5. **Primeira verificação.** Rode de novo com `run` e leia o resumo. Zero eventos novos é o normal quando não há turnê anunciada.
@@ -138,6 +139,7 @@ python -m genshin_watcher run --dry-run
 | Mudar o horário | Edite `cron` e `timezone` em `.github/workflows/monitor.yml` |
 | Cadastrar um site oficial | Copie um bloco `[[partners]]` em `config/sources.toml`. O `evidence_url` deve ser a página da HoYoverse que tem o link para o site |
 | Adicionar uma cidade | Inclua uma linha em `config/cities.toml` |
+| Desligar o e-mail de não verificados | Use `unverified_email = false` em `config/sources.toml` |
 | Receber avisos do HoYoFair | Apague a entrada dele em `[exclusions]`, em `config/sources.toml` |
 
 Depois de mudar a configuração, rode `check-config`.
@@ -156,6 +158,7 @@ src/genshin_watcher/
 ├── cli.py               # comandos e resumo da execução
 ├── pipeline.py          # uma execução, do início ao fim
 ├── sources/             # canais oficiais e busca na web
+├── browser.py           # Chrome isolado para páginas que dependem de JavaScript
 ├── http.py              # novas tentativas, limites, robots.txt e validação de URLs
 ├── documents.py         # transforma páginas em texto
 ├── relevance.py         # identifica textos sobre concertos de Genshin
@@ -169,7 +172,7 @@ tests/                   # testes com cópias de páginas reais
 
 ## Decisões de implementação
 
-- **Na dúvida, não avisa.** Um alerta falso é pior do que um evento perdido. O que não tem prova fica só no resumo.
+- **Na dúvida, não avisa.** Um alerta falso é pior do que um evento perdido. O que não tem prova nunca entra no aviso oficial, só no e-mail `[UNVERIFIED]`, que pode ser desligado.
 - **Nada inventado.** Informação ausente aparece como não anunciada ou não verificada.
 - **Banco em JSON no repositório.** Dispensa servidor e mantém o histórico no Git.
 - **Janela de 30 dias.** Cada execução relê as publicações recentes, então uma execução perdida não perde anúncios.
@@ -178,7 +181,7 @@ tests/                   # testes com cópias de páginas reais
 ## Segurança
 
 - Credenciais só nos Secrets do GitHub ou no `.env` local, e nunca nos logs
-- Scripts das páginas nunca são executados
+- Scripts só rodam em páginas confiáveis que chegam vazias, em um Chrome isolado, sem rede própria e sem acesso às credenciais
 - Redirecionamentos verificados e endereços de rede privada bloqueados
 - Dependências fixadas por hash e actions fixadas por commit
 - Workflows com o mínimo de permissões
@@ -195,9 +198,9 @@ Os testes não acessam a internet nem enviam e-mails. No GitHub, rodam em Python
 ## Limites
 
 - **Verificação diária.** Um anúncio pode levar cerca de um dia para chegar. O GitHub também pode atrasar ou pular uma execução.
-- **Redes sociais.** X, Facebook, Instagram, Weibo e YouTube não são lidos diretamente.
+- **Redes sociais.** X, Facebook, Instagram, Weibo e YouTube não são lidos diretamente. A busca na web procura posts das contas oficiais no X e no Facebook, mas pode não achar todos.
 - **Imagens.** O texto de pôsteres não é lido. O aviso chega com o link, mas sem as datas.
-- **Sites bloqueados.** Eventim e Ticketmaster recusaram o acesso automático nos testes, então ingressos esgotados podem passar despercebidos. O site da 54 Entertainment depende de JavaScript e também não é lido.
+- **Sites bloqueados.** Eventim e Ticketmaster recusaram o acesso automático nos testes, então ingressos esgotados podem passar despercebidos. Páginas que dependem de JavaScript são abertas no Chrome, até seis por execução, e ainda podem falhar.
 - **E-mail repetido.** Pode acontecer se o envio funcionar e o GitHub falhar ao salvar o arquivo de eventos.
 - **Repositório público.** O GitHub desativa agendamentos após 60 dias sem atividade. Isso não afeta repositórios privados.
 
@@ -210,6 +213,7 @@ Os testes não acessam a internet nem enviam e-mails. No GitHub, rodam em Python
 | `The mail server does not offer TLS on this port` | Use a porta `587` ou `465` em `EMAIL_PORT`. |
 | A execução deu certo, mas não chegou e-mail | É normal com zero eventos novos. Confira o envio com `test-email`. |
 | `has failed 3 runs in a row` | A fonte mudou de endereço ou formato. Atualize ou remova em `config/sources.toml`. |
+| `Shows on ...: none can be read` | A página abre, mas os shows sumiram. Confira se o formato mudou ou se a turnê foi retirada. |
 | `Licence notice missing or site moved` | O site de concertos mudou. Confira a página antes de editar `requires`. |
 | `HTTP 401` ou `HTTP 432` na busca | Chave errada ou créditos do mês esgotados. As fontes oficiais continuam funcionando. |
 | `The event database could not be saved` | Confira **Settings → Actions → General → Workflow permissions** e as regras de proteção da branch. |

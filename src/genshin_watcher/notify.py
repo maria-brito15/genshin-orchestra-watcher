@@ -320,22 +320,81 @@ def render_html(events: list[dict], today: date, *, update: bool, test: bool = F
     )
 
 
+# ------------------------------------------------------- unconfirmed finds
+
+_LEADS_WARNING = (
+    "None of these is confirmed. They came from a web search and may be fan concerts, old news or scams. "
+    "Look for the concert on HoYoverse's own channels before buying anything."
+)
+
+
+def has_good_sign(lead: dict) -> bool:
+    return any(not s.startswith("Caution") for s in lead.get("signals", []))
+
+
+def _lead_lines(lead: dict) -> list[str]:
+    return [f"Site: {urlsplit(lead['url']).hostname}", *lead.get("signals", []), f"Why unverified: {lead['reason']}"]
+
+
+def render_leads_text(leads: list[dict]) -> str:
+    out = ["POSSIBLE GENSHIN IMPACT CONCERTS, NOT VERIFIED", "", _LEADS_WARNING]
+    for lead in leads:
+        out += ["", "=" * 60, lead["title"] or "Untitled page", *_lead_lines(lead), f"Link: {lead['url']}"]
+    return "\n".join([*out, "", "-" * 60, _FOOTER])
+
+
+def render_leads_html(leads: list[dict]) -> str:
+    cards = "".join(
+        f'<tr><td style="padding:20px 32px 4px;{_SANS};font-size:14px;line-height:1.5;color:#5d647a">'
+        f'<strong style="font-size:17px;color:#1d2540">{_e(lead["title"] or "Untitled page")}</strong><br>'
+        + "<br>".join(_e(line) for line in _lead_lines(lead))
+        + (f'<br><a href="{_e(lead["url"])}" style="color:#3d4f8a">Open the page</a>' if is_web_url(lead["url"]) else "")
+        + "</td></tr>"
+        for lead in leads
+    )
+    return (
+        '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Unverified finds</title></head>'
+        '<body style="margin:0;padding:24px 12px;background:#ece8dd">'
+        '<table role="presentation" align="center" width="600" cellpadding="0" cellspacing="0" '
+        'style="width:100%;max-width:600px;background:#fffdf7">'
+        f'<tr><td style="padding:24px 32px;background:#6b4a12;color:#ffffff;{_FONT};font-size:24px">'
+        "Possible concerts, not verified</td></tr>"
+        f'<tr><td style="padding:16px 32px;background:#f7ecd0;color:#5a4210;{_SANS};font-size:14px;line-height:1.5">'
+        f"{_LEADS_WARNING}</td></tr>{cards}"
+        f'<tr><td style="padding:24px 32px;{_SANS};font-size:12px;line-height:1.5;color:#5d647a">{_FOOTER}</td></tr>'
+        "</table></body></html>"
+    )
+
+
+def build_leads_message(settings: EmailSettings, leads: list[dict]) -> EmailMessage:
+    count = f"{len(leads)} possible Genshin concert{'s' if len(leads) != 1 else ''}"
+    return _message(settings, f"[UNVERIFIED] {count} found", render_leads_text(leads), render_leads_html(leads))
+
+
 # ---------------------------------------------------------------- delivery
+
+
+def _message(settings: EmailSettings, subject: str, text: str, rich: str) -> EmailMessage:
+    message = EmailMessage()
+    message["Subject"] = subject
+    message["From"] = settings.sender
+    message["To"] = ", ".join(settings.recipients)
+    message["Date"] = formatdate(localtime=False)
+    message["Message-ID"] = make_msgid(domain="genshin-orchestra-watcher.invalid")
+    message.set_content(text)
+    message.add_alternative(rich, subtype="html")
+    return message
 
 
 def build_message(
     settings: EmailSettings, events: list[dict], today: date, *, update: bool = False, test: bool = False
 ) -> EmailMessage:
-    message = EmailMessage()
     subject = subject_for(events, update=update)
-    message["Subject"] = f"[TEST] {subject}" if test else subject
-    message["From"] = settings.sender
-    message["To"] = ", ".join(settings.recipients)
-    message["Date"] = formatdate(localtime=False)
-    message["Message-ID"] = make_msgid(domain="genshin-orchestra-watcher.invalid")
-    message.set_content(render_text(events, today, update=update, test=test))
-    message.add_alternative(render_html(events, today, update=update, test=test), subtype="html")
-    return message
+    return _message(
+        settings, f"[TEST] {subject}" if test else subject,
+        render_text(events, today, update=update, test=test), render_html(events, today, update=update, test=test),
+    )
 
 
 def send(

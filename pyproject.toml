@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "Daily monitor for official Genshin Impact orchestral concerts, with email alerts"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["requests>=2.32,<3", "beautifulsoup4>=4.12,<5"]
+dependencies = ["requests>=2.32,<3", "beautifulsoup4>=4.12,<5", "playwright>=1.50,<2"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.8"]

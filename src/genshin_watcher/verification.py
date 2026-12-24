@@ -78,6 +78,13 @@ class Verifier:
                 return partner
         return None
 
+    def official_account(self, url: str) -> str | None:
+        """The registered HoYoverse account a social media post belongs to."""
+        parts = urlsplit(url)
+        host = (parts.hostname or "").lower().removeprefix("www.").removeprefix("mobile.").replace("twitter.com", "x.com")
+        address = f"{host}{parts.path}".lower()
+        return next((a for a in self.registry.social_accounts if address.startswith(a + "/")), None)
+
     # -- page level -----------------------------------------------------
 
     def assess(self, doc: Document, via: Trust | None = None, via_url: str = "") -> Trust:

@@ -43,6 +43,8 @@ class Registry:
     excluded: tuple[str, ...]
     search: dict
     lookback_days: int = 30
+    social_accounts: tuple[str, ...] = ()
+    unverified_email: bool = True
 
 
 def load_dotenv(path: Path) -> None:
@@ -126,6 +128,14 @@ def load_registry(path: Path) -> Registry:
         if not any(evidence_host == h or evidence_host.endswith("." + h) for h in hosts):
             problems.append(f"partner {label!r}: evidence_url must be on a first-party host")
 
+    accounts = tuple(str(a).lower().rstrip("/") for a in data.get("search", {}).get("social_accounts", []))
+    for account in accounts:
+        if not re.fullmatch(r"[a-z0-9.-]+\.[a-z]+/[@\w.-]+", account):
+            problems.append(f"social account {account!r} must look like 'x.com/name'")
+    unverified_email = data.get("monitoring", {}).get("unverified_email", True)
+    if not isinstance(unverified_email, bool):
+        problems.append("[monitoring] unverified_email must be true or false")
+
     if problems:
         raise ConfigError(f"{path.name}: " + "; ".join(problems))
     return Registry(
@@ -136,6 +146,8 @@ def load_registry(path: Path) -> Registry:
         excluded=tuple(data.get("exclusions", {}).get("productions", [])),
         search=data.get("search", {}),
         lookback_days=int(data.get("monitoring", {}).get("lookback_days", 30)),
+        social_accounts=accounts,
+        unverified_email=unverified_email,
     )
 
 

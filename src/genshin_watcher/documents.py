@@ -1,6 +1,6 @@
 """Turn web pages into `Document` objects (text, links, structured data).
 
-Scripts are never executed. HoYoverse event pages are empty shells whose text
+Scripts are never executed here (see browser.py). HoYoverse event pages are empty shells whose text
 lives in a public translation file, so for those the file is read directly.
 """
 

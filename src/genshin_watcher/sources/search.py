@@ -20,7 +20,8 @@ class SearchResult:
 
 
 def search(
-    client: HttpClient, api_key: str, query: str, settings: dict, include_domains: list[str] | None = None
+    client: HttpClient, api_key: str, query: str, settings: dict, include_domains: list[str] | None = None,
+    recent: bool = False,
 ) -> list[SearchResult]:
     payload: dict = {
         "query": query,
@@ -29,7 +30,7 @@ def search(
     }
     if include_domains:
         payload["include_domains"] = include_domains
-    elif settings.get("time_range"):
+    if (recent or not include_domains) and settings.get("time_range"):
         payload["time_range"] = settings["time_range"]
     data = client.post_json(API_URL, payload, {"Authorization": f"Bearer {api_key}"})
     rows = data.get("results") if isinstance(data, dict) else None

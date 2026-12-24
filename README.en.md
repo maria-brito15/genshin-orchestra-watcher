@@ -63,7 +63,7 @@ Wording, logos and search results are never proof. What matters is **where** the
 | 1 | HoYoverse's own pages | Yes |
 | 2 | Registered concert site that HoYoverse has linked to and that still shows its licence notice | Yes |
 | 3 | Page linked directly from a level 1 or 2 concert page, such as a ticket shop | Yes |
-| – | Everything else: listings, news and fan pages | No, it only appears in the run summary |
+| – | Everything else: listings, news and fan pages | No. It goes in the summary and, unless it says it is unofficial, in the unverified email |
 
 ### When an email is sent
 
@@ -73,7 +73,8 @@ Wording, logos and search results are never proof. What matters is **where** the
 | Change to tickets, prices, venue or time, or a cancellation | Yes, with the old and new values |
 | Known event seen again or in another source | No |
 | Source offline, or a detail that disappeared from the page | No |
-| Event with no proof that it is official | No |
+| New find with no proof that it is official | Separate `[UNVERIFIED]` email, at most one a day |
+| Event that calls itself fan-made or unofficial | No |
 
 If delivery fails, the event stays pending and the next run tries again.
 
@@ -86,7 +87,7 @@ gh repo create genshin-orchestra-watcher --private --source=. --push
 ```
 
 1. **Email password.** On Gmail, turn on 2-Step Verification and create an [app password](https://myaccount.google.com/apppasswords). The normal password does not work.
-2. **Search key, optional.** Create a [Tavily](https://app.tavily.com) account. The free plan has 1,000 credits a month, and the project uses about 430.
+2. **Search key, optional.** Create a [Tavily](https://app.tavily.com) account. The free plan has 1,000 credits a month, and the project uses about 460.
 3. **Secrets.** In **Settings → Secrets and variables → Actions**, add the variables below.
 4. **Email test.** In the **Actions** tab, enable workflows if GitHub asks. Open **Monitor official concerts → Run workflow** and choose `test-email`. A message with `[TEST]` in the subject should arrive. Check spam too.
 5. **First check.** Run it again with `run` and read the summary. Zero new events is normal when no tour is announced.
@@ -138,6 +139,7 @@ python -m genshin_watcher run --dry-run
 | Change the time | Edit `cron` and `timezone` in `.github/workflows/monitor.yml` |
 | Register an official site | Copy a `[[partners]]` block in `config/sources.toml`. `evidence_url` must be the HoYoverse page that links to the site |
 | Add a city | Add a row to `config/cities.toml` |
+| Turn off the unverified email | Set `unverified_email = false` in `config/sources.toml` |
 | Get HoYoFair alerts | Delete its entry under `[exclusions]` in `config/sources.toml` |
 
 After changing the configuration, run `check-config`.
@@ -156,6 +158,7 @@ src/genshin_watcher/
 ├── cli.py               # commands and run summary
 ├── pipeline.py          # one run, from start to finish
 ├── sources/             # official channels and web search
+├── browser.py           # isolated Chrome for pages that depend on JavaScript
 ├── http.py              # retries, limits, robots.txt and URL validation
 ├── documents.py         # turns pages into text
 ├── relevance.py         # recognises text about Genshin concerts
@@ -169,7 +172,7 @@ tests/                   # tests with copies of real pages
 
 ## Implementation decisions
 
-- **When in doubt, no alert.** A false alert is worse than a missed event. Anything without proof stays in the summary.
+- **When in doubt, no alert.** A false alert is worse than a missed event. Anything without proof never enters the official alert, only the `[UNVERIFIED]` email, which can be turned off.
 - **Nothing made up.** Missing information is shown as not announced or not verified.
 - **JSON database in the repository.** It needs no server and keeps the history in Git.
 - **30-day window.** Each run rereads recent posts, so a missed run does not miss announcements.
@@ -178,7 +181,7 @@ tests/                   # tests with copies of real pages
 ## Security
 
 - Credentials only in GitHub Secrets or the local `.env`, and never in logs
-- Scripts from web pages are never executed
+- Scripts run only on trusted pages that arrive empty, in an isolated Chrome with no network of its own and no access to the credentials
 - Redirects are checked and private network addresses are blocked
 - Dependencies pinned by hash and actions pinned by commit
 - Workflows with minimal permissions
@@ -195,9 +198,9 @@ The tests do not access the internet or send emails. On GitHub, they run on Pyth
 ## Limits
 
 - **Daily check.** An announcement can take about a day to arrive. GitHub may also delay or skip a run.
-- **Social media.** X, Facebook, Instagram, Weibo and YouTube are not read directly.
+- **Social media.** X, Facebook, Instagram, Weibo and YouTube are not read directly. The web search looks for posts from the official X and Facebook accounts, but may miss some.
 - **Images.** Text in posters is not read. The alert arrives with the link but without the dates.
-- **Blocked sites.** Eventim and Ticketmaster refused automated access in testing, so a sell-out may go unnoticed. The 54 Entertainment site depends on JavaScript and is not read either.
+- **Blocked sites.** Eventim and Ticketmaster refused automated access in testing, so a sell-out may go unnoticed. Pages that depend on JavaScript are opened in Chrome, up to six per run, and can still fail.
 - **Repeated email.** This can happen if delivery works and GitHub then fails to save the event file.
 - **Public repository.** GitHub disables schedules after 60 days without activity. Private repositories are not affected.
 
@@ -210,6 +213,7 @@ The tests do not access the internet or send emails. On GitHub, they run on Pyth
 | `The mail server does not offer TLS on this port` | Use port `587` or `465` in `EMAIL_PORT`. |
 | The run succeeded but no email arrived | Normal with zero new events. Check delivery with `test-email`. |
 | `has failed 3 runs in a row` | The source changed address or format. Update or remove it in `config/sources.toml`. |
+| `Shows on ...: none can be read` | The page opens but its shows are gone. Check whether the format changed or the tour was taken down. |
 | `Licence notice missing or site moved` | The concert site changed. Look at the page before editing `requires`. |
 | `HTTP 401` or `HTTP 432` in search | Wrong key, or the month's credits are used up. Official sources keep working. |
 | `The event database could not be saved` | Check **Settings → Actions → General → Workflow permissions** and the branch protection rules. |

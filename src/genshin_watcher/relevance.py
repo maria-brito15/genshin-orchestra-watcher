@@ -61,6 +61,15 @@ UNOFFICIAL = re.compile(
 )
 
 
+# Claims anyone can copy: worth a closer look, never proof.
+LICENSED = re.compile(r"(?:licensed|authori[sz]ed) by (?:mihoyo|hoyoverse|cognosphere)", re.I)
+# Disclaimers in the body of a page. Ticket resellers use them too, so they
+# are shown to the reader and do not reject the page.
+DISCLAIMER = re.compile(
+    r"\bunofficial\b|\bfan[- ]made\b|\bnot (?:\w+ ){0,2}(?:affiliated|associated|endorsed)\b|非公式|非官方|비공식", re.I
+)
+
+
 def normalize(text: str) -> str:
     """Fold case, accents and punctuation; keep letters of every script."""
     decomposed = unicodedata.normalize("NFKD", text).casefold()

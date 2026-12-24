@@ -99,8 +99,8 @@ evidence = "Linked from HoYoverse's official 2023 GENSHIN CONCERT TOUR page"
 productions = ["HoYoFair"]
 
 # --------------------------------------------------------------- search
-# Optional discovery through Tavily (1 credit per query). 14 queries a day is
-# about 430 credits a month, inside the free 1,000.
+# Optional discovery through Tavily (1 credit per query). 15 queries a day is
+# about 460 credits a month, inside the free 1,000.
 
 [search]
 max_results = 10
@@ -111,6 +111,12 @@ official_queries = [
   "GENSHIN CONCERT tour official tickets",
   "原神 音乐会 巡演 官方",
 ]
+# HoYoverse's accounts on social networks, which cannot be read directly. The
+# searches below look only at these networks, and only posts at these addresses
+# are kept. They go in the "unverified" email: an account can be hacked, and a
+# search result is not the post itself.
+social_accounts = ["x.com/GenshinImpact", "x.com/Genshin_7", "facebook.com/Genshinimpact"]
+social_queries = ["Genshin Impact GENSHIN CONCERT tour announcement"]
 # Open-web searches, one or more per language.
 queries = [
   "Genshin Impact official orchestra concert tour tickets",
@@ -133,3 +139,6 @@ queries = [
 # Official posts older than this are ignored. It must be longer than any gap
 # between runs; it also keeps the first run from reporting old news.
 lookback_days = 30
+# Send new unconfirmed finds in a separate email, at most once a day.
+# With false they appear only in the run summary.
+unverified_email = true

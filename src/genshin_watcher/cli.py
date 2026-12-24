@@ -9,11 +9,21 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import __version__
+from . import __version__, browser
 from .config import ConfigError, email_settings, load_cities, load_dotenv, load_registry
 from .extraction import Gazetteer
 from .http import HttpClient
-from .notify import DeliveryError, build_message, render_html, render_text, sample_events, send
+from .notify import (
+    DeliveryError,
+    build_leads_message,
+    build_message,
+    render_html,
+    render_leads_html,
+    render_leads_text,
+    render_text,
+    sample_events,
+    send,
+)
 from .pipeline import Monitor, Report
 from .storage import StorageError, Store
 
@@ -53,25 +63,38 @@ def main(argv: list[str] | None = None) -> int:
 def _run(root: Path, *, dry_run: bool) -> int:
     now = datetime.now(UTC)
 
+    def preview(name: str, rich: str, text: str) -> None:
+        folder = root / "out"
+        folder.mkdir(exist_ok=True)
+        (folder / f"{name}.html").write_text(rich, encoding="utf-8")
+        (folder / f"{name}.txt").write_text(text, encoding="utf-8")
+        log.info("Dry run: email preview written to %s.html", folder / name)
+
     def deliver(events: list[dict], update: bool) -> None:
         if dry_run:
-            folder = root / "out"
-            folder.mkdir(exist_ok=True)
-            stem = folder / ("preview-update" if update else "preview-new")
-            stem.with_suffix(".html").write_text(render_html(events, now.date(), update=update), encoding="utf-8")
-            stem.with_suffix(".txt").write_text(render_text(events, now.date(), update=update), encoding="utf-8")
-            log.info("Dry run: email preview written to %s.html", stem)
+            preview("preview-update" if update else "preview-new",
+                    render_html(events, now.date(), update=update), render_text(events, now.date(), update=update))
             return
         settings = email_settings()
         send(settings, build_message(settings, events, now.date(), update=update))
 
+    def deliver_leads(leads: list[dict]) -> None:
+        if dry_run:
+            preview("preview-unverified", render_leads_html(leads), render_leads_text(leads))
+            return
+        settings = email_settings()
+        send(settings, build_leads_message(settings, leads))
+
+    client = HttpClient()
     monitor = Monitor(
         registry=load_registry(root / "config" / "sources.toml"),
         gazetteer=Gazetteer(load_cities(root / "config" / "cities.toml")),
-        client=HttpClient(),
+        client=client,
         store=Store(root / "data" / "seen_events.json"),
         now=now,
         deliver=deliver,
+        deliver_leads=deliver_leads,
+        render=lambda url: browser.render(client, url),
         search_key=os.environ.get("TAVILY_API_KEY", "").strip(),
         dry_run=dry_run,
     )
@@ -145,7 +168,7 @@ def summary(report: Report) -> str:
     section("Updated events", [event_line(e) for e in report.updated])
     section("Official posts mentioning a concert",
             [f"{p.published} · {p.category} · {_md(p.title)}" for p in report.posts])
-    section("New unconfirmed finds (no alert sent)",
+    section("New unconfirmed finds",
             [f"**{r['verdict']}** {_md(r['title'])} — {_md(r['url'])} — {_md(r['reason'])}" for r in report.leads])
     section("Failed sources", [f"{_md(n)}: {_md(e)}" for n, e in report.sources_failed.items()])
     section("Notes", [_md(n) for n in report.notes])

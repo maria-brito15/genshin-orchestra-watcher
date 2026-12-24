@@ -217,4 +217,4 @@ The tests do not access the internet or send emails. On GitHub, they run on Pyth
 
 ---
 
-Developed by [Maria Brito](https://mariabdev.netlify.app/)
+Developed by [Maria Brito](https://dudabrito.netlify.app/)

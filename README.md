@@ -217,4 +217,4 @@ Os testes não acessam a internet nem enviam e-mails. No GitHub, rodam em Python
 
 ---
 
-Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/)
+Desenvolvido por [Maria Brito](https://dudabrito.netlify.app/)

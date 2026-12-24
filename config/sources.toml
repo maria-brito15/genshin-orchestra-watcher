@@ -90,6 +90,17 @@ requires = ["licensed by miHoYo", "licensed by HoYoverse"]
 evidence_url = "https://webstatic.hoyoverse.com/admin/mi18n/hk4e_global/m20230726hy35sz3lz4/m20230726hy35sz3lz4-en-us.json"
 evidence = "Linked from HoYoverse's official 2023 GENSHIN CONCERT TOUR page"
 
+# --------------------------------------------------------- linked pages
+# Concert pages of organizers that carry no licence notice. This does not make
+# them trusted: they count only while a HoYoverse page links to them directly.
+# It lets the watcher read their dates, from the top down to the `until` text,
+# where other artists' shows begin. If that text is missing nothing is read.
+
+[[linked_pages]]
+name = "54 Entertainment (South-East Asia, New York)"
+scope = "54entco.com/genshinimpact"
+until = "More like this"
+
 # ----------------------------------------------------------- exclusions
 # Productions that are never alerted on, even when HoYoverse promotes them.
 # HoYoFair is HoYoverse's *fan-work* programme ("HoYoFair Fan Concert"), so it

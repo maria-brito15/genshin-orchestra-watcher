@@ -14,6 +14,7 @@ fan-made. Neither can trigger an alert.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from .config import Registry
@@ -46,6 +47,15 @@ def canonical(url: str) -> str:
     return urlunsplit((parts.scheme, host, parts.path or "/", urlencode(query), ""))
 
 
+def in_scope(url: str, scope: str) -> bool:
+    """Whether a URL is under "example.com/path"."""
+    parts = urlsplit(url)
+    domain, _, prefix = scope.partition("/")
+    path, base = parts.path or "/", "/" + prefix.strip("/")
+    same_host = (parts.hostname or "").lower().removeprefix("www.") == domain.lower().removeprefix("www.")
+    return same_host and (base == "/" or path == base or path.startswith(base + "/"))
+
+
 class Verifier:
     def __init__(self, registry: Registry) -> None:
         self.registry = registry
@@ -66,17 +76,7 @@ class Verifier:
         return any(host_matches(host, d) for d in _IGNORED_HOSTS)
 
     def partner_for(self, url: str) -> dict | None:
-        parts = urlsplit(url)
-        host = (parts.hostname or "").lower().removeprefix("www.")
-        for partner in self.registry.partners:
-            domain, _, prefix = partner["scope"].partition("/")
-            path = parts.path or "/"
-            base = "/" + prefix.strip("/")
-            if host == domain.lower().removeprefix("www.") and (
-                base == "/" or path == base or path.startswith(base + "/")
-            ):
-                return partner
-        return None
+        return next((p for p in self.registry.partners if in_scope(url, p["scope"])), None)
 
     def official_account(self, url: str) -> str | None:
         """The registered HoYoverse account a social media post belongs to."""
@@ -141,6 +141,20 @@ class Verifier:
             return False
         notice = any(word in doc.text.casefold() for word in ("mihoyo", "hoyoverse", "cognosphere"))
         return trust.direct and notice and is_genshin_concert(doc.title)
+
+    def own_section(self, doc: Document, trust: Trust) -> Document | None:
+        """The part of a registered organizer page that is about this concert.
+
+        None unless HoYoverse links to the page directly and the text that
+        separates the concert from other artists' shows is still there.
+        """
+        if trust.tier != Tier.LINKED or not trust.direct:
+            return None
+        page = next((p for p in self.registry.linked_pages if in_scope(doc.url, p["scope"])), None)
+        end = doc.text.casefold().find(page["until"].casefold()) if page else -1
+        if end < 0 or not is_genshin_concert(doc.title):
+            return None
+        return replace(doc, text=doc.text[:end], links=[ln for ln in doc.links if ln.offset < end])
 
     def judge_lead(self, text: str) -> tuple[str, str]:
         """Verdict for something found on an untrusted page."""

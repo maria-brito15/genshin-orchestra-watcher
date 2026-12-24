@@ -45,6 +45,7 @@ class Registry:
     lookback_days: int = 30
     social_accounts: tuple[str, ...] = ()
     unverified_email: bool = True
+    linked_pages: tuple[dict, ...] = ()
 
 
 def load_dotenv(path: Path) -> None:
@@ -128,6 +129,10 @@ def load_registry(path: Path) -> Registry:
         if not any(evidence_host == h or evidence_host.endswith("." + h) for h in hosts):
             problems.append(f"partner {label!r}: evidence_url must be on a first-party host")
 
+    for page in data.get("linked_pages", []):
+        if "/" not in str(page.get("scope", "")) or not str(page.get("until", "")).strip():
+            problems.append("linked_pages: every entry needs scope ('example.com/path') and until")
+
     accounts = tuple(str(a).lower().rstrip("/") for a in data.get("search", {}).get("social_accounts", []))
     for account in accounts:
         if not re.fullmatch(r"[a-z0-9.-]+\.[a-z]+/[@\w.-]+", account):
@@ -148,6 +153,7 @@ def load_registry(path: Path) -> Registry:
         lookback_days=int(data.get("monitoring", {}).get("lookback_days", 30)),
         social_accounts=accounts,
         unverified_email=unverified_email,
+        linked_pages=tuple(data.get("linked_pages", [])),
     )
 
 

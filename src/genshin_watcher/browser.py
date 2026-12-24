@@ -20,6 +20,9 @@ log = logging.getLogger(__name__)
 MAX_REQUESTS = 60
 PAGE_BUDGET = 60  # seconds
 _NEEDED = {"document", "script", "xhr", "fetch"}
+# Headers a page's own script may set to query its data API, such as the public
+# key of a Supabase site. The browser starts empty, so none of them can be ours.
+_API_HEADERS = ("accept", "accept-profile", "apikey", "authorization")
 # All traffic goes through HttpClient; anything that slips past finds no host.
 _ARGS = ["--host-resolver-rules=MAP * ~NOTFOUND", "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"]
 
@@ -49,7 +52,10 @@ def render(client: HttpClient, url: str) -> str:
             route.abort()
             return
         try:
-            response = client.get(request.url)
+            sent = {}
+            if request.resource_type in ("xhr", "fetch"):
+                sent = {k: v for k, v in request.headers.items() if k in _API_HEADERS}
+            response = client.get(request.url, headers=sent or None)
         except (FetchError, OSError) as exc:
             log.info("Browser request failed: %s (%s)", safe_url(request.url), type(exc).__name__)
             route.abort()

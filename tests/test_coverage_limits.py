@@ -2,13 +2,17 @@
 
 import dataclasses
 import json
+from datetime import date
 
 import pytest
 
-from conftest import fixture
+from conftest import EVENT_PAGE, fixture
 from genshin_watcher import browser, notify
 from genshin_watcher.config import ConfigError, EmailSettings, load_registry
+from genshin_watcher.documents import parse_html
+from genshin_watcher.extraction import extract_performances
 from genshin_watcher.http import FetchError, Response, UnsafeURL
+from genshin_watcher.models import Evidence, Tier, Trust
 from genshin_watcher.notify import DeliveryError
 from genshin_watcher.pipeline import Monitor
 from genshin_watcher.verification import Verifier
@@ -193,10 +197,11 @@ class PageClient:
     """Answers the browser's requests from memory."""
 
     def __init__(self, pages):
-        self.pages, self.requested = pages, []
+        self.pages, self.requested, self.headers = pages, [], {}
 
-    def get(self, url):
+    def get(self, url, *, headers=None):
         self.requested.append(url)
+        self.headers[url] = headers or {}
         if url not in self.pages:
             raise UnsafeURL(url)
         kind, body = self.pages[url]
@@ -211,7 +216,7 @@ def test_real_browser_runs_scripts_but_has_no_network(monkeypatch):
         "https://shop.example/app.js": ("text/javascript", """
             fetch('http://169.254.169.254/').catch(() => document.body.append('blocked '));
             fetch('https://shop.example/buy', {method: 'POST'}).catch(() => document.body.append('nopost '));
-            fetch('https://api.example/show').then(r => r.json()).then(d => document.body.append(d.city));"""),
+            fetch('https://api.example/show', {headers: {apikey: 'public', 'x-other': 'no'}}).then(r => r.json()).then(d => document.body.append(d.city));"""),
     })
     try:
         content = browser.render(client, "https://shop.example/")
@@ -219,4 +224,46 @@ def test_real_browser_runs_scripts_but_has_no_network(monkeypatch):
         pytest.skip("no browser on this machine")
     assert "Berlin" in content and "blocked" in content and "nopost" in content
     assert "https://shop.example/buy" not in client.requested
+    sent = client.headers["https://api.example/show"]
+    assert sent["apikey"] == "public" and "x-other" not in sent and "cookie" not in sent
+    assert client.headers["https://shop.example/app.js"] == {} and "hunter2" not in str(client.headers)
 
+
+
+ORGANIZER = "https://54entco.com/genshinimpact/"
+
+
+def organizer(**changes):
+    page = fixture("organizer_54ent.html").replace("Sep 20, 2024", "Sep 20, 2027")
+    for old, new in changes.items():
+        page = page.replace(old.replace("_", " "), new)
+    return parse_html(page, ORGANIZER)
+
+
+def cities_read(registry, gazetteer, doc, via=Tier.FIRST_PARTY):
+    verifier = Verifier(registry)
+    trust = verifier.assess(doc, Trust(via, [Evidence(1, "r", EVENT_PAGE)]) if via else None, EVENT_PAGE)
+    section = verifier.own_section(doc, trust)
+    return section and [i["city"] for i in extract_performances(section, gazetteer, date(2026, 12, 24))]
+
+
+def test_organizer_page_gives_its_genshin_shows_only(registry, gazetteer):
+    doc = organizer()
+    assert "FINAL FANTASY XIV" in doc.text and "May 14, 2027" in doc.text
+    assert cities_read(registry, gazetteer, doc) == ["Singapore"]
+
+
+def test_organizer_page_is_not_read_without_link_or_marker(registry, gazetteer):
+    assert cities_read(registry, gazetteer, organizer(), via=None) is None
+    assert cities_read(registry, gazetteer, organizer(), via=Tier.PARTNER) is None
+    assert cities_read(registry, gazetteer, organizer(More_like_this="Also on tour")) is None
+
+
+def test_script_page_linked_by_hoyoverse_reaches_the_email(run, web, outbox):
+    web.redirects["https://54entertainment.co/genshinimpact/"] = ORGANIZER  # the address HoYoverse published
+    web.add(ORGANIZER, '<div id="root"></div>')
+    page = fixture("organizer_54ent.html")
+    run(render=lambda url: page if url == ORGANIZER else "")
+    sources = [e for e in outbox.sent[0][0] if ORGANIZER in e["source_urls"]]
+    assert {e["info"]["city"] for e in sources} >= {"Singapore", "Kuala Lumpur", "Jakarta", "New York"}
+    assert "FINAL FANTASY" not in json.dumps(outbox.sent)

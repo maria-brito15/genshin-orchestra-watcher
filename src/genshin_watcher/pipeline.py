@@ -406,6 +406,9 @@ class Monitor:
 
     def _collect(self, doc: Document, trust: Trust) -> list[dict]:
         use_text = self.verifier.may_read_text(doc, trust)
+        section = self.verifier.own_section(doc, trust)
+        if section:
+            doc, use_text = section, True
         found = extract_performances(doc, self.gazetteer, self.today, use_text=use_text)
         for info in found:
             info["organizer"] = info["organizer"] or trust.organizer

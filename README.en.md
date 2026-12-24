@@ -138,6 +138,7 @@ python -m genshin_watcher run --dry-run
 | See the result of a run | **Actions** → run → **Summary** |
 | Change the time | Edit `cron` and `timezone` in `.github/workflows/monitor.yml` |
 | Register an official site | Copy a `[[partners]]` block in `config/sources.toml`. `evidence_url` must be the HoYoverse page that links to the site |
+| Read the dates of an organizer with no licence notice | Add a `[[linked_pages]]` block to `config/sources.toml`. It only counts if HoYoverse links directly to the page |
 | Add a city | Add a row to `config/cities.toml` |
 | Turn off the unverified email | Set `unverified_email = false` in `config/sources.toml` |
 | Get HoYoFair alerts | Delete its entry under `[exclusions]` in `config/sources.toml` |

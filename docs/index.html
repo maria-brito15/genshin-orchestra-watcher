@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genshin Orchestra Watcher · Não perca o próximo concerto</title>
+<meta name="description" content="Um monitor gratuito que procura todos os dias concertos orquestrais oficiais de Genshin Impact no mundo todo e avisa por e-mail.">
+<link rel="canonical" href="https://maria-brito15.github.io/genshin-orchestra-watcher/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://maria-brito15.github.io/genshin-orchestra-watcher/">
+<meta property="og:title" content="Genshin Orchestra Watcher">
+<meta property="og:description" content="Procura todos os dias concertos orquestrais oficiais de Genshin Impact e avisa por e-mail.">
+<meta property="og:image" content="https://maria-brito15.github.io/genshin-orchestra-watcher/previa.png">
+<meta property="og:image:alt" content="A página do Genshin Orchestra Watcher, com um e-mail de exemplo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎻%3C/text%3E%3C/svg%3E">
+<script>
+  // aplica o tema salvo antes de desenhar a página, para não piscar
+  (() => {
+    let tema, modo;
+    try { tema = localStorage.getItem("orquestra-tema"); modo = localStorage.getItem("orquestra-modo"); } catch {}
+    document.documentElement.dataset.tema = tema || "anemo";
+    document.documentElement.dataset.modo = modo || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro");
+  })();
+</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#">Orchestra Watcher</a>
+  <nav aria-label="Principal">
+    <a href="#como">Como funciona</a>
+    <a href="#oficial">O que é oficial</a>
+    <a href="#configurar">Configurar</a>
+    <a href="https://github.com/maria-brito15/genshin-orchestra-watcher">GitHub</a>
+  </nav>
+  <a class="botao cafe" href="https://ko-fi.com/dudapbrt" target="_blank" rel="noopener noreferrer"><img class="kofi" src="kofi.png" alt="" width="321" height="258">Me paga um café</a>
+  <div class="temas" role="group" aria-label="Tema">
+    <button type="button" data-tema="anemo" title="Tema Anemo" aria-label="Tema Anemo"></button>
+    <button type="button" data-tema="geo" title="Tema Geo" aria-label="Tema Geo"></button>
+    <button type="button" data-tema="electro" title="Tema Electro" aria-label="Tema Electro"></button>
+    <button type="button" id="modo">Modo escuro</button>
+  </div>
+</header>
+
+<main>
+  <section class="caixa heroi">
+    <div>
+      <p class="fita">Gratuito · Código público · Sem servidor</p>
+      <h1>Não perca o próximo <em>concerto</em> de Genshin Impact</h1>
+      <p class="resumo">Um monitor que procura, uma vez por dia, concertos orquestrais oficiais no mundo todo e manda um e-mail quando um é anunciado ou muda.</p>
+      <div class="acoes">
+        <a class="botao principal" href="#configurar">Configurar o meu</a>
+        <a class="botao" href="https://github.com/maria-brito15/genshin-orchestra-watcher">Ver no GitHub</a>
+      </div>
+      <p class="nota">Não é uma lista de e-mails: cada pessoa roda a própria cópia, na sua conta do GitHub. Projeto de fã, sem vínculo com a HoYoverse.</p>
+    </div>
+    <figure class="moldura">
+      <img src="email.png" width="872" height="1744" alt="E-mail de teste em inglês, com cidade, local, data, horário, preços e botões para os ingressos e o anúncio de um concerto inventado em Viena">
+      <figcaption>E-mail de teste, com um concerto inventado. As mensagens são em inglês.</figcaption>
+    </figure>
+  </section>
+  <section id="como" class="faixa">
+    <div class="caixa">
+    <header class="titulo"><h2>Como funciona</h2><p>Três passos, todos os dias</p></header>
+    <ol class="passos">
+      <li class="painel"><span class="numero">1</span><h3>Procura</h3><p>Lê os canais oficiais de notícias em nove idiomas, o HoYoLAB, as páginas de evento da HoYoverse e sites oficiais de concertos.</p></li>
+      <li class="painel"><span class="numero">2</span><h3>Confere</h3><p>Verifica onde a informação foi publicada e compara com o que já conhecia: cidade, datas, horários, ingressos e preços.</p></li>
+      <li class="painel"><span class="numero">3</span><h3>Avisa</h3><p>Manda um e-mail por novidade, com os links e as provas de que o concerto é oficial.</p></li>
+    </ol>
+    </div>
+  </section>
+  <section>
+    <div class="caixa">
+    <header class="titulo"><h2>Recursos</h2><p>O que ele faz por você</p></header>
+    <div class="grade">
+      <article class="painel"><h3>Avisa uma vez só</h3><p>O mesmo concerto não enche a sua caixa de entrada, mesmo que apareça em vários lugares.</p></article>
+      <article class="painel"><h3>Percebe mudanças</h3><p>Se mudar ingresso, preço, local ou horário, ou se o concerto for cancelado, chega outro e-mail com o valor antigo e o novo.</p></article>
+      <article class="painel"><h3>Roda sozinho</h3><p>Tudo acontece no GitHub Actions. Seu computador pode ficar desligado, e não há servidor para manter.</p></article>
+      <article class="painel"><h3>Não inventa</h3><p>O que não foi anunciado aparece como não anunciado. Na dúvida, ele não chama de oficial.</p></article>
+    </div>
+    </div>
+  </section>
+  <section id="oficial" class="faixa">
+    <div class="caixa">
+    <header class="titulo"><h2>O que conta como oficial</h2><p>Logotipo e resultado de busca não são prova. O que vale é onde foi publicado.</p></header>
+    <div class="painel tabela" role="region" aria-label="O que conta como oficial" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Onde apareceu</th><th scope="col">O que acontece</th></tr></thead>
+        <tbody>
+          <tr><td>Páginas da própria HoYoverse</td><td>Aviso oficial</td></tr>
+          <tr><td>Site de concertos que a HoYoverse já divulgou e que mostra o aviso de licença</td><td>Aviso oficial</td></tr>
+          <tr><td>Página com link direto em uma das anteriores, como a venda de ingressos</td><td>Aviso oficial</td></tr>
+          <tr><td>Agendas, notícias e outras páginas</td><td>No máximo um e-mail por dia, marcado <code>[UNVERIFIED]</code>, que você pode desligar</td></tr>
+          <tr><td>Evento que se declara de fãs ou não oficial</td><td>Nenhum e-mail</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">Antes de comprar qualquer ingresso, confirme os dados na página oficial.</p>
+    </div>
+  </section>
+  <section id="configurar">
+    <div class="caixa">
+    <header class="titulo"><h2>Configurar o seu</h2><p>Você precisa de uma conta no GitHub e de um e-mail, como o Gmail</p></header>
+    <div class="painel dialogo">
+      <ol>
+        <li><b>Copie o projeto.</b> Abra o <a href="https://github.com/new/import">importador do GitHub</a>, cole <code>https://github.com/maria-brito15/genshin-orchestra-watcher</code> e escolha <b>Private</b>.</li>
+        <li><b>Crie uma senha de app.</b> No Gmail, ative a verificação em duas etapas e gere uma <a href="https://myaccount.google.com/apppasswords">senha de app</a>. A senha normal não funciona.</li>
+        <li><b>Cadastre os dados.</b> Na sua cópia, em <b>Settings → Secrets and variables → Actions</b>, crie os quatro secrets da lista abaixo.</li>
+        <li><b>Teste.</b> Na aba <b>Actions</b>, ative os workflows se o GitHub pedir. Abra <b>Monitor official concerts → Run workflow</b> e escolha <code>test-email</code>. Se não chegar, veja o spam.</li>
+        <li><b>Comece.</b> Rode de novo com <code>run</code>. Depois disso, a verificação diária acontece sozinha.</li>
+      </ol>
+      <h3>Os quatro secrets</h3>
+      <ul>
+        <li><code>EMAIL_HOST</code>: o servidor de envio. No Gmail, <code>smtp.gmail.com</code></li>
+        <li><code>EMAIL_USER</code>: o e-mail que envia</li>
+        <li><code>EMAIL_PASSWORD</code>: a senha de app</li>
+        <li><code>EMAIL_TO</code>: quem recebe. Separe vários endereços com vírgula</li>
+      </ul>
+      <p class="nota">Nunca escreva a senha em um arquivo do repositório, só nos secrets. Zero concertos novos é o normal quando não há turnê anunciada.</p>
+    </div>
+    <p class="nota centro">Busca na web opcional, mudança de horário e solução de problemas estão no <a href="https://github.com/maria-brito15/genshin-orchestra-watcher#readme">guia completo</a>. <a href="https://github.com/maria-brito15/genshin-orchestra-watcher/blob/main/README.en.md" hreflang="en">Guide in English</a>.</p>
+    </div>
+  </section>
+  <section class="faixa">
+    <div class="caixa">
+    <header class="titulo"><h2>Limites</h2><p>O que ele pode deixar passar</p></header>
+    <div class="grade tres">
+      <article class="painel"><h3>Não é na hora</h3><p>A verificação é diária. Um anúncio pode levar cerca de um dia para chegar, e o GitHub às vezes atrasa ou pula uma execução.</p></article>
+      <article class="painel"><h3>Redes sociais</h3><p>X, Facebook, Instagram, Weibo e YouTube não são lidos diretamente. O texto dentro de pôsteres também não.</p></article>
+      <article class="painel"><h3>Ingressos</h3><p>Alguns sites de venda recusam acesso automático, então ingressos esgotados podem passar despercebidos.</p></article>
+    </div>
+    </div>
+  </section>
+  <section>
+    <div class="caixa">
+    <header class="titulo"><h2>Privacidade</h2><p>Para onde vão os seus dados</p></header>
+    <div class="painel dialogo"><p>Seu e-mail e sua senha de app ficam nos secrets da <b>sua</b> conta do GitHub. Eu não recebo nada, e esta página não pede nem guarda dados seus, só o tema que você escolher, no seu navegador.</p></div>
+    </div>
+  </section>
+  <section id="cafe" class="faixa">
+    <div class="caixa centro">
+    <header class="titulo"><h2>Se te ajudou, me paga um café</h2><p>O projeto é gratuito. A doação é opcional e apoia quem desenvolve.</p></header>
+    <a class="botao cafe" href="https://ko-fi.com/dudapbrt" target="_blank" rel="noopener noreferrer"><img class="kofi" src="kofi.png" alt="" width="321" height="258">Pagar um café no Ko-fi</a>
+    </div>
+  </section>
+</main>
+<footer><p>Desenvolvido por <a href="https://dudabrito.netlify.app/">Maria Brito</a>. Projeto independente, sem vínculo com a HoYoverse.</p></footer>
+<script src="pagina.js"></script>
+</body>
+</html>

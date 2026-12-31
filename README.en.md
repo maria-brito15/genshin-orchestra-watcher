@@ -4,6 +4,8 @@
 
 A monitor that looks once a day for **official** Genshin Impact orchestral concerts anywhere in the world and sends an email when one is announced or changes. It runs entirely on GitHub Actions, with no server. Emails and logs are in English.
 
+**[Visit the website](https://maria-brito15.github.io/genshin-orchestra-watcher/)** (in Portuguese)
+
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
 ![tests pytest](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)
@@ -155,6 +157,7 @@ config/
 ├── sources.toml         # trusted sources, exclusions and search
 └── cities.toml          # cities and time zones
 data/seen_events.json    # events already known
+docs/                    # project website (GitHub Pages)
 src/genshin_watcher/
 ├── cli.py               # commands and run summary
 ├── pipeline.py          # one run, from start to finish

@@ -11,7 +11,7 @@
     "https://asialive365.com/events/page/3": {
       "email": "never",
       "first_seen": "2026-12-30T01:10:30+00:00",
-      "last_seen": "2026-12-30T01:10:30+00:00",
+      "last_seen": "2026-12-31T00:52:25+00:00",
       "reason": "Describes itself as not official (\"Inspired by\")",
       "signals": [],
       "title": "Concerts in Asia: Page 3 | AsiaLive365",
@@ -29,7 +29,7 @@
     "https://klconcert.com/concert/drums-last-dance-gu-ji": {
       "email": "sent",
       "first_seen": "2026-12-25T23:40:36+00:00",
-      "last_seen": "2026-12-30T01:10:30+00:00",
+      "last_seen": "2026-12-31T00:52:25+00:00",
       "reason": "No official HoYoverse page or registered partner links to it",
       "signals": [],
       "title": "Drum Up JB / 鼓籍 Concert 2026 Malaysia — Dec 5 (past) | KL Concert",
@@ -44,7 +44,7 @@
     },
     "https://klconcert.com/zh-tw/concert/genshin-impact-symphonic-band-concert": {
       "first_seen": "2026-12-24T02:27:38+00:00",
-      "last_seen": "2026-12-30T01:10:30+00:00",
+      "last_seen": "2026-12-31T00:52:25+00:00",
       "reason": "No official HoYoverse page or registered partner links to it",
       "title": "Genshin Impact (HoYoverse) 馬來西亞演唱會2027",
       "verdict": "UNVERIFIED"
@@ -76,14 +76,14 @@
     },
     "https://www.36kr.com/p/2970542446600073": {
       "first_seen": "2026-12-24T02:27:38+00:00",
-      "last_seen": "2026-12-30T01:10:30+00:00",
+      "last_seen": "2026-12-31T00:52:25+00:00",
       "reason": "No official HoYoverse page or registered partner links to it",
       "title": "黑悟空音乐会门票秒售罄，“杀入”乐坛的游戏公司们赚到钱了吗？-36氪",
       "verdict": "UNVERIFIED"
     },
     "https://www.animenewsnetwork.com/interest/2022-09-26/evangelion-composer-shiro-sagisu-directs-genshin-impact-concert/.190191": {
       "first_seen": "2026-12-24T02:27:38+00:00",
-      "last_seen": "2026-12-30T01:10:30+00:00",
+      "last_seen": "2026-12-31T00:52:25+00:00",
       "reason": "No official HoYoverse page or registered partner links to it",
       "title": "Evangelion Composer Shiro Sagisu Directs Genshin Impact Concert - Interest - Anime News Network",
       "verdict": "UNVERIFIED"
@@ -91,16 +91,25 @@
     "https://www.animenewsnetwork.com/press-release/2023-07-06/genshin-symphony-blu-ray-available-for-pre-order-at-animate-international/.200024": {
       "email": "sent",
       "first_seen": "2026-12-25T23:40:36+00:00",
-      "last_seen": "2026-12-30T01:10:30+00:00",
+      "last_seen": "2026-12-31T00:52:25+00:00",
       "reason": "No official HoYoverse page or registered partner links to it",
       "signals": [],
       "title": "“Genshin Symphony” Blu-Ray Available for Pre-order at animate International - Anime News Network",
       "verdict": "UNVERIFIED"
+    },
+    "https://www.asialive365.com/news/singapore-live-music-guide-january-2027": {
+      "email": "never",
+      "first_seen": "2026-12-31T00:52:25+00:00",
+      "last_seen": "2026-12-31T00:52:25+00:00",
+      "reason": "Describes itself as not official (\"Inspired by\")",
+      "signals": [],
+      "title": "Singapore Live Music Guide: January 2027 — AsiaLive365",
+      "verdict": "REJECTED"
     }
   },
   "meta": {
     "last_leads_email": "2026-12-25",
-    "last_run_at": "2026-12-30T01:10:30+00:00"
+    "last_run_at": "2026-12-31T00:52:25+00:00"
   },
   "posts": {},
   "schema_version": 1,
@@ -108,97 +117,97 @@
     "GENSHIN CONCERT (Japan)": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "GENSHIN CONCERT TOUR (Europe)": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "Genshin Concert (Americas / Europe)": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "Genshin website (mainland China) [zh-cn]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "Genshin website [de-de]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "Genshin website [en-us]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "Genshin website [es-es]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "Genshin website [fr-fr]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "Genshin website [ja-jp]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "Genshin website [ko-kr]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "Genshin website [pt-pt]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "Genshin website [zh-tw]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "HoYoLAB official events [en-us]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "HoYoLAB official info [en-us]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "HoYoLAB official info [ja-jp]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "HoYoLAB official info [ko-kr]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "HoYoLAB official info [zh-tw]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "HoYoLAB official notices [en-us]": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     },
     "Web search (Tavily)": {
       "failures": 0,
       "last_error": null,
-      "last_ok": "2026-12-30T01:10:30+00:00"
+      "last_ok": "2026-12-31T00:52:25+00:00"
     }
   },
   "watch": {
